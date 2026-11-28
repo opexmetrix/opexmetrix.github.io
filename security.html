@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpexMetrix Trust Center — Безпека, 100% Власність на БД, Архітектура On-Premise / EU Cloud та SLA 99.9%</title>
+  <link rel="icon" type="image/png" href="./opex-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-white: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --blue-600: #2563EB;
+      --blue-700: #1D4ED8;
+      --blue-50: #EFF6FF;
+      --blue-200: #BFDBFE;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-50: #ECFDF5;
+      --emerald-200: #A7F3D0;
+      --amber-600: #D97706;
+      --amber-50: #FFFBEB;
+      --amber-200: #FDE68A;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--slate-900);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= STICKY TOP NAVIGATION ================= */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+
+    .nav-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--slate-900);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: -0.03em;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 16.5px;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+    }
+
+    .brand-title span {
+      color: var(--blue-600);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      display: block;
+    }
+
+    .live-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      color: var(--emerald-700);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--slate-700);
+      background: var(--bg-white);
+      border: 1px solid var(--border-strong);
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--slate-900);
+    }
+
+    .nav-btn-blue {
+      background: var(--blue-600);
+      color: #FFFFFF;
+      border-color: var(--blue-600);
+    }
+
+    .nav-btn-blue:hover {
+      background: var(--blue-700);
+      color: #FFFFFF;
+    }
+
+    .nav-btn-green {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border-color: #6EE7B7;
+    }
+
+    .nav-btn-green:hover {
+      background: #D1FAE5;
+      color: var(--emerald-700);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* ================= HERO TRUST CENTER HEADER ================= */
+    .hero-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 36px 40px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      background-image:
+        radial-gradient(circle at 95% 10%, #EFF6FF 0%, rgba(239, 246, 255, 0) 45%),
+        radial-gradient(circle at 5% 95%, #ECFDF5 0%, rgba(236, 253, 245, 0) 40%);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .pill-blue {
+      background: var(--blue-50);
+      border: 1.5px solid #93C5FD;
+      color: var(--blue-700);
+    }
+
+    .pill-green {
+      background: var(--emerald-50);
+      border: 1.5px solid #6EE7B7;
+      color: var(--emerald-700);
+    }
+
+    .pill-slate {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      color: var(--slate-700);
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--slate-900);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span.blue {
+      color: var(--blue-600);
+    }
+
+    .hero-title span.green {
+      color: var(--emerald-600);
+    }
+
+    .hero-sub {
+      font-size: 16.5px;
+      color: var(--slate-600);
+      max-width: 980px;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    /* ================= DOWNLOADABLE TRUST DOCUMENTS BAR ================= */
+    .trust-docs-bar {
+      background: #F8FAFC;
+      border: 1.5px solid #93C5FD;
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .trust-docs-info {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .trust-docs-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-docs-desc {
+      font-size: 13.5px;
+      color: var(--slate-600);
+    }
+
+    .trust-docs-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .dl-btn-nda {
+      background: var(--emerald-600);
+      color: #FFFFFF;
+      border: 1.5px solid var(--emerald-700);
+    }
+
+    .dl-btn-nda:hover {
+      background: var(--emerald-700);
+      transform: translateY(-1px);
+    }
+
+    .dl-btn-wp {
+      background: var(--blue-600);
+      color: #FFFFFF;
+      border: 1.5px solid var(--blue-700);
+    }
+
+    .dl-btn-wp:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .dl-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    /* ================= 4 CORE GUARANTEE METRICS ================= */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .metric-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .metric-card.green {
+      background: var(--emerald-50);
+      border-color: #6EE7B7;
+    }
+
+    .metric-card.blue {
+      background: var(--blue-50);
+      border-color: #93C5FD;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--slate-900);
+      margin-bottom: 4px;
+    }
+
+    .metric-card.green .metric-val {
+      color: var(--emerald-700);
+    }
+
+    .metric-card.blue .metric-val {
+      color: var(--blue-700);
+    }
+
+    .metric-lbl {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--slate-800);
+      margin-bottom: 4px;
+    }
+
+    .metric-desc {
+      font-size: 12px;
+      color: var(--slate-600);
+      line-height: 1.4;
+    }
+
+    /* ================= SECTION HEADINGS ================= */
+    .section-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 32px 36px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .sec-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--blue-600);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--slate-900);
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .sec-sub {
+      font-size: 15px;
+      color: var(--slate-600);
+      margin-bottom: 24px;
+      max-width: 940px;
+    }
+
+    /* ================= SVG ARCHITECTURE DIAGRAM CONTAINER ================= */
+    .svg-arch-wrapper {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+
+    .arch-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .arch-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .arch-col-card {
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 22px 24px;
+      background: var(--bg-white);
+    }
+
+    .arch-col-card.onprem {
+      border-color: #6EE7B7;
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 35%);
+    }
+
+    .arch-col-card.eucloud {
+      border-color: #93C5FD;
+      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 35%);
+    }
+
+    .arch-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .arch-col-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--slate-900);
+    }
+
+    .arch-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.8px;
+      color: var(--slate-700);
+    }
+
+    .arch-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .arch-list li strong {
+      color: var(--slate-900);
+    }
+
+    /* ================= 7 CTO QUESTIONS SPECIFICATION CARDS ================= */
+    .cto-questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cto-card {
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 24px 28px;
+      background: var(--bg-white);
+      transition: all 0.15s ease;
+    }
+
+    .cto-card.featured-green {
+      border-left: 5px solid var(--emerald-600);
+      background: linear-gradient(90deg, #F0FDF4 0%, #FFFFFF 25%);
+    }
+
+    .cto-card.featured-blue {
+      border-left: 5px solid var(--blue-600);
+      background: linear-gradient(90deg, #EFF6FF 0%, #FFFFFF 25%);
+    }
+
+    .cto-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cto-q-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cto-num-badge {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 900;
+      background: var(--slate-900);
+      color: #FFFFFF;
+      padding: 5px 11px;
+      border-radius: 7px;
+      letter-spacing: 0.04em;
+    }
+
+    .cto-q-title {
+      font-size: 19.5px;
+      font-weight: 900;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+    }
+
+    .cto-verdict-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--emerald-50);
+      border: 1px solid #6EE7B7;
+      color: var(--emerald-700);
+      white-space: nowrap;
+    }
+
+    .cto-body {
+      font-size: 14.5px;
+      color: var(--slate-700);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cto-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 860px) {
+      .cto-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .spec-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .spec-box-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spec-box ul {
+      padding-left: 18px;
+      font-size: 13.2px;
+      color: var(--slate-700);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--blue-50);
+      color: #1E40AF;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    /* ================= TECHNICAL TABLES ================= */
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    .tech-table th,
+    .tech-table td {
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tech-table th {
+      background: var(--slate-900);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .tech-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    .tech-table tr.row-green td {
+      background: var(--emerald-50);
+    }
+
+    /* =================AUDIT LOG LIVE SAMPLE ================= */
+    .audit-code-block {
+      background: #0F172A;
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 12.2px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+      border: 1px solid #334155;
+    }
+
+    .audit-code-block .hl-green { color: #34D399; font-weight: 700; }
+    .audit-code-block .hl-blue { color: #60A5FA; font-weight: 700; }
+    .audit-code-block .hl-amber { color: #FBBF24; font-weight: 700; }
+
+    /* ================= BOTTOM CTA ================= */
+    .bottom-cta {
+      background: linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+      border: 2px solid #93C5FD;
+      border-radius: 16px;
+      padding: 32px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-500);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= STICKY TOP NAVIGATION ================= -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <a href="./site.html" class="brand-group">
+          <div class="brand-mark">OX</div>
+          <div>
+            <div class="brand-title">Opex<span>Metrix</span> Trust Center</div>
+            <span class="brand-sub">Enterprise Security, Data Ownership &amp; SLA 99.9%</span>
+          </div>
+        </a>
+        <div class="live-status-pill">
+          <span class="status-dot"></span>
+          <span>SLA 99.9% ACTIVE • ZERO VENDOR LOCK-IN • ISO 27001 / ON-PREMISE</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="./site.html" class="nav-btn">🌐 Офіційний Сайт</a>
+        <a href="./index.html" class="nav-btn">⚡ Жива ERP</a>
+        <a href="./pitch.html" class="nav-btn">💼 Тарифи та ROI</a>
+        <a href="./miltech.html" class="nav-btn">🛡️ MilTech РКМ №1275</a>
+        <a href="./investor.html" class="nav-btn">📊 Інвесторам</a>
+        <a href="./OpexMetrix_Client_Mutual_NDA_2026.pdf" download class="nav-btn nav-btn-green">📥 Завантажити NDA (PDF)</a>
+        <a href="./OpexMetrix_Security_SLA_Whitepaper_2026.pdf" download class="nav-btn nav-btn-blue">📄 Техпаспорт Безпеки (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-card">
+      <div class="badge-row">
+        <span class="pill pill-green">🔒 100% Власність Клієнта на БД (Відкритий PostgreSQL)</span>
+        <span class="pill pill-blue">🖥️ On-Premise (100% Root у Клієнта) або EU Cloud (Франкфурт, ISO 27001)</span>
+        <span class="pill pill-slate">⚡ Фінансово Захищений SLA 99.9% у Договорі (RTO ≤ 30 хв)</span>
+      </div>
+
+      <h1 class="hero-title">
+        Центр Інформаційної Безпеки, Архітектури, Володіння Даними та Гарантій <span class="blue">SLA 99.9%</span> <span class="green">OpexMetrix</span>
+      </h1>
+      <p class="hero-sub">
+        Ми побудували OpexMetrix (Axiom Core) за принципом <strong>Zero-Trust &amp; Zero Vendor Lock-in</strong> для власників бізнесу, технічних директорів (CTO), сисадмінів та головних бухгалтерів. Ви отримуєте промислову ERP-систему на відкритому стеку <code>Node.js + TypeScript 5.4 + PostgreSQL</code> із 100% вашим контролем над базою даних, підписанням двостороннього NDA до першої цифри та можливістю розгортання прямо на вашому сервері.
+      </p>
+
+      <!-- DOWNLOADABLE TRUST DOCUMENTS BAR -->
+      <div class="trust-docs-bar">
+        <div class="trust-docs-info">
+          <div class="trust-docs-title">
+            <span>📥 Офіційні Юридичні та Технічні Документи Довіри (Завантаження в 1 клік)</span>
+          </div>
+          <div class="trust-docs-desc">
+            Готові до підписання у «Вчасно» / Дія.Підпис або прикріплення до договору поставки та комерційної пропозиції для погодження зі службою безпеки й ІТ-відділом.
+          </div>
+        </div>
+        <div class="trust-docs-actions">
+          <a href="./OpexMetrix_Client_Mutual_NDA_2026.pdf" download class="dl-btn dl-btn-nda">
+            <span>🛡️</span>
+            <div>
+              <span>Завантажити Двосторонній NDA Клієнта (PDF)</span>
+              <span class="dl-sub">OpexMetrix_Client_Mutual_NDA_2026.pdf • Штраф $25,000 за витік • Вчасно / КЕП</span>
+            </div>
+          </a>
+          <a href="./OpexMetrix_Security_SLA_Whitepaper_2026.pdf" download class="dl-btn dl-btn-wp">
+            <span>📄</span>
+            <div>
+              <span>Завантажити Технічний Паспорт Безпеки та SLA (PDF)</span>
+              <span class="dl-sub">OpexMetrix_Security_SLA_Whitepaper_2026.pdf • Відповіді на 7 питань CTO</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 CORE GUARANTEE METRICS -->
+      <div class="metrics-grid">
+        <div class="metric-card green">
+          <div class="metric-val">100% Ваша БД</div>
+          <div class="metric-lbl">Відкритий PostgreSQL • Zero Lock-in</div>
+          <div class="metric-desc">Миттєвий експорт повної бази (<code>pg_dump</code> SQL / JSON / CSV) в 1 клік у будь-який момент без звернення до підтримки.</div>
+        </div>
+        <div class="metric-card blue">
+          <div class="metric-val">100% Root у Вас</div>
+          <div class="metric-lbl">On-Premise або EU Cloud (Франкфурт)</div>
+          <div class="metric-desc">Розгортання у Docker на вашому сервері (ключі тільки у вашого сисадміна) або в AWS / Hetzner (Німеччина, ISO 27001).</div>
+        </div>
+        <div class="metric-card green">
+          <div class="metric-val">RPO 0–5 хв</div>
+          <div class="metric-lbl">Бекапи 3-2-1 на Ваш S3 / NAS / Сервер</div>
+          <div class="metric-desc">Потокова реплікація транзакцій WAL (Point-in-Time Recovery до хвилини) + шифровані AES-256 знімки кожні 6 годин.</div>
+        </div>
+        <div class="metric-card blue">
+          <div class="metric-val">SLA 99.9%</div>
+          <div class="metric-lbl">Реакція ≤ 15 хв • Відновлення RTO ≤ 30 хв</div>
+          <div class="metric-desc">Юридично закріплені гарантії доступності 24/7, незмінний криптографічний лог <code>SHA-256</code> та обов'язкова 2FA.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VISUAL SVG DEPLOYMENT ARCHITECTURE DIAGRAM ================= -->
+    <section class="section-card" id="architecture">
+      <div class="sec-tag">DEPLOYMENT ARCHITECTURE • АРХІТЕКТУРА РОЗГОРТАННЯ</div>
+      <h2 class="sec-title">Дві Ізольовані Моделі Розгортання: On-Premise Периметр Клієнта або Single-Tenant EU Cloud</h2>
+      <p class="sec-sub">
+        Жодних «спільних таблиць з іншими компаніями» та жодного рядка коду чи сервера з РФ/СНД. Клієнт сам обирає: повна фізична ізоляція на власному сервері або виділений контейнер у сертифікованому дата-центрі у Франкфурті (Німеччина).
+      </p>
+
+      <div class="svg-arch-wrapper">
+        <svg viewBox="0 0 1160 430" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема архітектури безпеки OpexMetrix: On-Premise vs Single-Tenant EU Cloud">
+          <defs>
+            <linearGradient id="bgOnPrem" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ECFDF5" />
+              <stop offset="100%" stop-color="#FFFFFF" />
+            </linearGradient>
+            <linearGradient id="bgEuCloud" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#EFF6FF" />
+              <stop offset="100%" stop-color="#FFFFFF" />
+            </linearGradient>
+            <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06" />
+            </filter>
+          </defs>
+
+          <!-- LEFT PANEL: ON-PREMISE -->
+          <rect x="12" y="12" width="554" height="406" rx="14" fill="url(#bgOnPrem)" stroke="#10B981" stroke-width="2" filter="url(#cardShadow)" />
+          <rect x="28" y="26" width="235" height="26" rx="13" fill="#059669" />
+          <text x="145" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800">ВАРІАНТ А • МАКСИМАЛЬНА ІЗОЛЯЦІЯ</text>
+          <text x="395" y="43" text-anchor="middle" fill="#047857" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">100% ROOT ТІЛЬКИ У КЛІЄНТА</text>
+
+          <text x="28" y="76" fill="#0F172A" font-family="Inter, sans-serif" font-size="17" font-weight="900">On-Premise / Приватний Сервер Клієнта</text>
+          <text x="28" y="96" fill="#475569" font-family="Inter, sans-serif" font-size="12" font-weight="600">База даних і дампи 1С ніколи не залишають внутрішній периметр вашої компанії</text>
+
+          <!-- Perimeter Dashed Box -->
+          <rect x="28" y="112" width="522" height="218" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" stroke-dasharray="6,4" />
+          <text x="42" y="131" fill="#047857" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">🔒 ЗАКРИТИЙ ПЕРИМЕТР КЛІЄНТА (LAN / WIREGUARD VPN / AIR-GAPPED)</text>
+
+          <!-- Box 1: Docker Core -->
+          <rect x="42" y="144" width="238" height="84" rx="8" fill="#F0FDF4" stroke="#6EE7B7" stroke-width="1.5" />
+          <text x="54" y="164" fill="#0F172A" font-family="Inter, sans-serif" font-size="12.5" font-weight="800">🐳 Docker: OpexMetrix Core</text>
+          <text x="54" y="182" fill="#334155" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="600">Node.js + TypeScript 5.4 + Prisma</text>
+          <text x="54" y="199" fill="#047857" font-family="Inter, sans-serif" font-size="11" font-weight="700">✓ Автономна робота без зовнішніх хмар</text>
+          <text x="54" y="216" fill="#047857" font-family="Inter, sans-serif" font-size="11" font-weight="700">✓ 2FA TOTP/Passkeys + IP Whitelist</text>
+
+          <!-- Box 2: PostgreSQL DB -->
+          <rect x="296" y="144" width="238" height="84" rx="8" fill="#F0FDF4" stroke="#6EE7B7" stroke-width="1.5" />
+          <text x="308" y="164" fill="#0F172A" font-family="Inter, sans-serif" font-size="12.5" font-weight="800">🗄️ СУБД PostgreSQL 16 (Ваша)</text>
+          <text x="308" y="182" fill="#334155" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="600">Відкрита схема • pg_dump в 1 клік</text>
+          <text x="308" y="199" fill="#047857" font-family="Inter, sans-serif" font-size="11" font-weight="700">✓ 100% SSH/Root-ключів у сисадміна</text>
+          <text x="308" y="216" fill="#047857" font-family="Inter, sans-serif" font-size="11" font-weight="700">✓ SHA-256 Immutable Audit Log</text>
+
+          <!-- Box 3: Local 1C Migration -->
+          <rect x="42" y="240" width="492" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+          <text x="56" y="260" fill="#0F172A" font-family="Inter, sans-serif" font-size="12.5" font-weight="800">🔄 Локальний парсинг 1С/BAS (SmartMigrationService всередині мережі клієнта)</text>
+          <text x="56" y="279" fill="#334155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Дампи 1С 7.7/8.3/BAS розпізнаються локально на вашому сервері без вивантаження в Інтернет.</text>
+          <text x="56" y="298" fill="#047857" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">💾 Бекапи 3-2-1: WAL (RPO 0-5 хв) ➔ Локальний NAS клієнта + Хмарний S3 клієнта (AES-256)</text>
+
+          <!-- Footer Pill Left -->
+          <rect x="28" y="344" width="522" height="56" rx="8" fill="#0F172A" />
+          <text x="44" y="367" fill="#34D399" font-family="Inter, sans-serif" font-size="12" font-weight="800">🛡️ Ідеально для: Виробництв, Оборонного сектору (MilTech РКМ №1275), Холдингів</text>
+          <text x="44" y="386" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="11.5" font-weight="500">Інженери OpexMetrix не мають постійного доступу до сервера (підключення лише за разовим токеном клієнта).</text>
+
+          <!-- RIGHT PANEL: SINGLE-TENANT EU CLOUD -->
+          <rect x="594" y="12" width="554" height="406" rx="14" fill="url(#bgEuCloud)" stroke="#2563EB" stroke-width="2" filter="url(#cardShadow)" />
+          <rect x="610" y="26" width="250" height="26" rx="13" fill="#2563EB" />
+          <text x="735" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800">ВАРІАНТ Б • ІЗОЛЬОВАНА ХМАРА ЄС</text>
+          <text x="995" y="43" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">ISO 27001 • SOC 2 • GDPR</text>
+
+          <text x="610" y="76" fill="#0F172A" font-family="Inter, sans-serif" font-size="17" font-weight="900">Single-Tenant EU Cloud (Німеччина, Франкфурт)</text>
+          <text x="610" y="96" fill="#475569" font-family="Inter, sans-serif" font-size="12" font-weight="600">Виділений ізольований контейнер та окрема БД PostgreSQL у дата-центрі AWS / Hetzner</text>
+
+          <!-- EU Cloud Perimeter Box -->
+          <rect x="610" y="112" width="522" height="218" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="6,4" />
+          <text x="624" y="131" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">🇪🇺 AWS eu-central-1 (FRANKFURT) / HETZNER CLOUD GMBH (GERMANY)</text>
+
+          <!-- Box 1: Single-Tenant Container -->
+          <rect x="624" y="144" width="238" height="84" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" />
+          <text x="636" y="164" fill="#0F172A" font-family="Inter, sans-serif" font-size="12.5" font-weight="800">📦 Виділений Single-Tenant Вузол</text>
+          <text x="636" y="182" fill="#334155" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="600">Окремий Docker VPC на 1 клієнта</text>
+          <text x="636" y="199" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="11" font-weight="700">✓ TLS 1.3 (HTTPS) + Cloudflare WAF</text>
+          <text x="636" y="216" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="11" font-weight="700">✓ Запуск за 60 секунд без власного ІТ</text>
+
+          <!-- Box 2: Dedicated Encrypted DB -->
+          <rect x="878" y="144" width="238" height="84" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" />
+          <text x="890" y="164" fill="#0F172A" font-family="Inter, sans-serif" font-size="12.5" font-weight="800">🔐 Окрема БД PostgreSQL (AES-256)</text>
+          <text x="890" y="182" fill="#334155" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="600">Жодного змішування даних клієнтів</text>
+          <text x="890" y="199" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="11" font-weight="700">✓ Прямий pg_dump експорт у 1 клік</text>
+          <text x="890" y="216" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="11" font-weight="700">✓ Підтримка ключів клієнта (BYOK)</text>
+
+          <!-- Box 3: 3-2-1 Backup to Client S3/NAS -->
+          <rect x="624" y="240" width="492" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+          <text x="638" y="260" fill="#0F172A" font-family="Inter, sans-serif" font-size="12.5" font-weight="800">☁️ Автоматичне Дублювання Бекапів на Власний S3 / NAS / Google Drive Клієнта</text>
+          <text x="638" y="279" fill="#334155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Потоковий WAL-архів (RPO 0–5 хв) + повний AES-256 знімок кожні 6 годин з доставкою у ваше сховище.</text>
+          <text x="638" y="298" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">⚡ Гарантія SLA 99.9%: Hot-Standby Failover • Час реакції ≤ 15 хв • Відновлення RTO ≤ 30 хв</text>
+
+          <!-- Footer Pill Right -->
+          <rect x="610" y="344" width="522" height="56" rx="8" fill="#0F172A" />
+          <text x="626" y="367" fill="#60A5FA" font-family="Inter, sans-serif" font-size="12" font-weight="800">🚀 Ідеально для: Дистрибуції, Торгівлі, Агро, МСБ та Швидкого старту без серверної</text>
+          <text x="626" y="386" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="11.5" font-weight="500">Можливість у будь-який день безкоштовно перенести контейнер із хмари ЄС на власний On-Premise сервер.</text>
+        </svg>
+      </div>
+
+      <div class="arch-cols">
+        <div class="arch-col-card onprem">
+          <div class="arch-col-head">
+            <div class="arch-col-title">🖥️ Варіант А: On-Premise / Private Server</div>
+            <span class="pill pill-green">100% Root у Клієнта</span>
+          </div>
+          <ul class="arch-list">
+            <li><span>✅</span><div><strong>Фізичний контроль:</strong> Система працює у Docker-контейнері безпосередньо на вашому сервері або у вашій приватній хмарі.</div></li>
+            <li><span>✅</span><div><strong>Нульовий доступ ззовні:</strong> Усі root-паролі, SSH-ключі та ключі шифрування СУБД PostgreSQL знаходяться виключно у вашого сисадміна.</div></li>
+            <li><span>✅</span><div><strong>Локальна міграція з 1С:</strong> Парсер <code>SmartMigrationService</code> працює всередині вашої мережі — дампи 1С нікуди не пересилаються.</div></li>
+          </ul>
+        </div>
+
+        <div class="arch-col-card eucloud">
+          <div class="arch-col-head">
+            <div class="arch-col-title">🇪🇺 Варіант Б: Single-Tenant EU Cloud (Франкфурт)</div>
+            <span class="pill pill-blue">ISO 27001 &amp; GDPR</span>
+          </div>
+          <ul class="arch-list">
+            <li><span>✅</span><div><strong>Юрисдикція ЄС (Німеччина):</strong> Сертифіковані дата-центри AWS <code>eu-central-1</code> (Франкфурт) та Hetzner Cloud GmbH (ISO/IEC 27001, SOC 2 Type II).</div></li>
+            <li><span>✅</span><div><strong>Виділена БД на кожного клієнта:</strong> Окремий ізольований Docker-контейнер і окрема БД PostgreSQL (жодного змішування даних у спільній таблиці).</div></li>
+            <li><span>✅</span><div><strong>Копія бекапів у вас:</strong> Автоматичне вивантаження шифрованих знімків кожні 6 годин на ваш локальний NAS, SFTP, S3 або Google Drive.</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEEP-DIVE TECHNICAL ANSWERS TO ALL 7 CTO QUESTIONS ================= -->
+    <section class="section-card" id="cto-7-answers">
+      <div class="sec-tag">CTO &amp; CISO TECHNICAL DUE DILIGENCE • 7 ВІДПОВІДЕЙ ДЛЯ ІТ-ДИРЕКТОРА ТА СБ</div>
+      <h2 class="sec-title">Вичерпні Технічні Відповіді на 7 Головних Питань CTO, Сисадміна та Власника</h2>
+      <p class="sec-sub">
+        Кожна відповідь підкріплена архітектурою ядра <code>erp_core</code> та прямими юридичними зобов'язаннями у Договорі й NDA.
+      </p>
+
+      <div class="cto-questions-list">
+
+        <!-- QUESTION 1 -->
+        <article class="cto-card featured-blue" id="q1">
+          <div class="cto-header">
+            <div class="cto-q-group">
+              <span class="cto-num-badge">ПИТАННЯ CTO #1</span>
+              <h3 class="cto-q-title">Модель поставки: Готове модульне ядро (Core Box) + Конфігурація під бізнес</h3>
+            </div>
+            <span class="cto-verdict-pill">✓ Запуск ядра за 48 годин • Повний перехід за 2–14 днів</span>
+          </div>
+          <div class="cto-body">
+            <p>
+              OpexMetrix постачається як <strong>готове промислове модульне ядро (Core Box)</strong> із подальшою параметричною конфігурацією під бізнес-процеси замовника. Це виключає ризик «вічної кастомної розробки з нуля» та знімає залежність від погодинних 1С-програмістів.
+            </p>
+            <div class="cto-grid-2">
+              <div class="spec-box">
+                <div class="spec-box-title">📦 Що входить у готову «Коробку» (Core Box — День 1–2):</div>
+                <ul>
+                  <li><strong>Бухгалтерське та фінансове ядро:</strong> Головна книга (<code>GeneralLedgerService</code>), подвійний запис Дт/Кт, автоматичний P&amp;L, Cashflow, Баланс, податкові декларації ДПС (ФОП / ТОВ з ПДВ).</li>
+                  <li><strong>Виробництво (MES) та Склад (WMS):</strong> Технологічні карти (BOM), калькуляція собівартості партії, облік браку, партійний FIFO/FEFO облік, штрихкодування та інвентаризація.</li>
+                  <li><strong>AI-Автоматизація та Банк:</strong> <code>AiOcrService</code> (розпізнавання фото/PDF накладних за 3 сек), клієнт-банк (Monobank, Privat24, ISO 20022), Цифровий двійник What-If та контур <strong>MilTech РКМ №1275</strong>.</li>
+                </ul>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-title">⚙️ Що конфігурується під бізнес Клієнта (День 3–14):</div>
+                <ul>
+                  <li><strong>Маршрути погодження та RBAC:</strong> Налаштування лімітів витрат, матриці ролей (CEO, CFO, Бухгалтер, Начальник цеху, Комірник) та Telegram-сповіщень.</li>
+                  <li><strong>Міграція історичних даних:</strong> Автоматичний імпорт номенклатури, контрагентів (з відновленням ЄДРПОУ), техкарт і залишків із 1С 7.7/8.3/BAS або Excel.</li>
+                  <li><strong>Інтеграції та друковані форми:</strong> Підключення специфічних REST API / Webhooks, ваг, сканерів, ПРРО Checkbox та корпоративних шаблонів договорів/актів.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- QUESTION 2 -->
+        <article class="cto-card featured-green" id="q2">
+          <div class="cto-header">
+            <div class="cto-q-group">
+              <span class="cto-num-badge">ПИТАННЯ CTO #2</span>
+              <h3 class="cto-q-title">100% Власність на Базу Даних і Код (Zero Vendor Lock-in)</h3>
+            </div>
+            <span class="cto-verdict-pill">✓ Відкритий PostgreSQL + TypeScript 5.4 • Експорт в 1 клік</span>
+          </div>
+          <div class="cto-body">
+            <p>
+              Клієнт є <strong>єдиним і 100% повноправним власником своєї бази даних</strong>. Ми принципово відмовилися від закритих пропрієтарних форматів зберігання, щоб ви ніколи не стали заручником вендора:
+            </p>
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th style="width:25%;">Критерій Незалежності</th>
+                  <th style="width:37%;">Традиційні SaaS / 1С-підрядники</th>
+                  <th style="width:38%;">Стандарт OpexMetrix (Zero Vendor Lock-in)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-green">
+                  <td><strong>Технологічний стек та СУБД</strong></td>
+                  <td>Пропрієтарні формати <code>.1CD</code> / закриті таблиці без прямого SQL-доступу.</td>
+                  <td>Відкритий міжнародний стандарт: <code>Node.js + TypeScript 5.4 + PostgreSQL 16 + Prisma ORM</code>. Читабельна документована схема таблиць.</td>
+                </tr>
+                <tr>
+                  <td><strong>Вивантаження повної бази даних</strong></td>
+                  <td>Обмежений експорт або вимога платити підряднику за вивантаження архіву.</td>
+                  <td>Миттєвий повний дамп <code>pg_dump</code> (SQL) або експорт усіх таблиць у <code>JSON / CSV / XLSX</code> в 1 клік прямо з інтерфейсу чи консолі.</td>
+                </tr>
+                <tr class="row-green">
+                  <td><strong>Обслуговування власними ІТ-спеціалістами</strong></td>
+                  <td>Потрібні вузькі 1С-програмісти або неможливо змінити код закритої хмари.</td>
+                  <td>Будь-який штатний сисадмін, DevOps або інженер зі знанням стандартного <code>TypeScript / SQL / Docker</code> може обслуговувати систему автономно без прив'язки до OpexMetrix.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- QUESTION 3 -->
+        <article class="cto-card" id="q3">
+          <div class="cto-header">
+            <div class="cto-q-group">
+              <span class="cto-num-badge">ПИТАННЯ CTO #3</span>
+              <h3 class="cto-q-title">Локація серверів, Відсутність сліду РФ/СНД та Root-доступи</h3>
+            </div>
+            <span class="cto-verdict-pill">✓ 0% компонентів РФ/СНД • Root-ключі у Клієнта</span>
+          </div>
+          <div class="cto-body">
+            <p>
+              <strong>Чистота юрисдикції та коду:</strong> OpexMetrix на 100% створений українськими інженерами. У системі відсутні будь-які сервери, бібліотеки, SDK або сервіси з РФ чи СНД. Система повністю відповідає вимогам комплаєнсу для державних та оборонних підприємств України (включаючи контур MilTech РКМ №1275).
+            </p>
+            <div class="cto-grid-2">
+              <div class="spec-box">
+                <div class="spec-box-title">🔑 Розподіл Root-доступів при On-Premise:</div>
+                <ul>
+                  <li>Контейнер розгортається на фізичному або віртуальному сервері клієнта.</li>
+                  <li><strong>100% root-паролів, SSH-ключів та мастер-паролів PostgreSQL належать виключно сисадміну клієнта.</strong></li>
+                  <li>Команда OpexMetrix не має фонового доступу до сервера; оновлення можуть встановлюватися сисадміном клієнта з перевіреного Docker-образу.</li>
+                </ul>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-title">🇪🇺 Захист у Single-Tenant EU Cloud (Франкфурт):</div>
+                <ul>
+                  <li>Дата-центри <strong>AWS eu-central-1 (Франкфурт, Німеччина)</strong> та <strong>Hetzner Cloud GmbH</strong> (сертифікати ISO/IEC 27001, SOC 2 Type II, PCI DSS, GDPR).</li>
+                  <li>Шифрування дисків <code>AES-256 at rest</code> та трафіку <code>TLS 1.3 in transit</code>.</li>
+                  <li>Можливість використання власних ключів шифрування клієнта (<strong>BYOK</strong>) та закриття доступу через корпоративний WireGuard VPN клієнта.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- QUESTION 4 -->
+        <article class="cto-card featured-blue" id="q4">
+          <div class="cto-header">
+            <div class="cto-q-group">
+              <span class="cto-num-badge">ПИТАННЯ CTO #4</span>
+              <h3 class="cto-q-title">Політика Резервного Копіювання (Бекапи 3-2-1 з точністю до хвилини)</h3>
+            </div>
+            <span class="cto-verdict-pill">✓ WAL PITR (RPO 0–5 хв) + Авто-вивантаження на S3/NAS клієнта</span>
+          </div>
+          <div class="cto-body">
+            <p>
+              Ми реалізували банківську політику резервного копіювання <strong>3-2-1</strong> (3 копії даних, 2 різних типи носіїв, 1 копія фізично на стороні клієнта), щоб навіть у разі фізичного знищення сервера компанія не втратила жодної операції:
+            </p>
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th style="width:24%;">Рівень захисту Бекапів</th>
+                  <th style="width:24%;">Частота / Точність (RPO)</th>
+                  <th style="width:52%;">Технічна реалізація та Куди зберігається копія</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-green">
+                  <td><strong>1. Потокова реплікація транзакцій (WAL Archiving)</strong></td>
+                  <td>Безперервно в реальному часі<br><strong>(RPO = 0–5 хвилин)</strong></td>
+                  <td>Кожна зміна в PostgreSQL миттєво записується у журнал предзапису (Write-Ahead Log). Дозволяє виконати <strong>Point-in-Time Recovery (PITR)</strong> — відновити базу на будь-яку конкретну хвилину до збою чи помилки користувача.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Повні консистентні знімки (Full Encrypted Snapshots)</strong></td>
+                  <td>Кожні <strong>6 годин</strong> (4 рази на добу) + глибина архіву 90 днів</td>
+                  <td>Автоматичний повний знімок БД та сховища первинних документів із шифруванням <code>AES-256-GCM</code> та автоматичною перевіркою цілісності відновлення.</td>
+                </tr>
+                <tr class="row-green">
+                  <td><strong>3. Авто-вивантаження на власне сховище Клієнта</strong></td>
+                  <td>Автоматично за розкладом (кожні 6 год / щоночі)</td>
+                  <td>Система автоматично відправляє зашифрований архів бекапу на <strong>власний локальний NAS/сервер клієнта (по SFTP/rsync), приватний AWS S3 / Cloudflare R2 бакет клієнта або корпоративний Google Drive</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- QUESTION 5 -->
+        <article class="cto-card" id="q5">
+          <div class="cto-header">
+            <div class="cto-q-group">
+              <span class="cto-num-badge">ПИТАННЯ CTO #5</span>
+              <h3 class="cto-q-title">Протокол Безпечної Міграції Баз із 1С/BAS без ризику витоку комерційної таємниці</h3>
+            </div>
+            <span class="cto-verdict-pill">✓ NDA до старту • WireGuard/SFTP • Знищення дампів за Актом</span>
+          </div>
+          <div class="cto-body">
+            <p>
+              Найбільший страх власника при переході з 1С — «кому ми віддаємо свою базу з усіма оборотами і клієнтами?». У OpexMetrix діє <strong>Протокол Нульового Ризику при міграції</strong>:
+            </p>
+            <div class="cto-grid-2">
+              <div class="spec-box">
+                <div class="spec-box-title">🛡️ Варіант 1: 100% Локальна міграція (База не покидає ваш сервер)</div>
+                <ul>
+                  <li>Ви взагалі не пересилаєте нам дамп своєї живої бази 1С.</li>
+                  <li>Ваш сисадмін запускає наш вбудований модуль <code>SmartMigrationService</code> локально у вашому контейнері (або ми проводимо первинний пілот на 20 обезличених тестових накладних).</li>
+                  <li>Парсер автоматично переносить номенклатуру, контрагентів, техкарти та залишки всередині вашого периметра.</li>
+                </ul>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-title">🔐 Варіант 2: Міграція інженерами OpexMetrix під NDA</div>
+                <ul>
+                  <li><strong>Крок 1:</strong> Підписання офіційного Двостороннього NDA у «Вчасно» / Дія.Підпис до передачі першого файлу (штраф $25,000 за розголошення).</li>
+                  <li><strong>Крок 2:</strong> Передача вивантаження XML/CSV виключно через шифрований тунель <strong>WireGuard VPN або SFTP (TLS 1.3)</strong> із перевіркою хешу <code>SHA-256</code>.</li>
+                  <li><strong>Крок 3:</strong> Повне безповоротне знищення (shredding) тимчасових дампів протягом 24 годин після звірки ОСВ із підписанням офіційного <strong>Акта про знищення даних</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- QUESTION 6 -->
+        <article class="cto-card featured-green" id="q6">
+          <div class="cto-header">
+            <div class="cto-q-group">
+              <span class="cto-num-badge">ПИТАННЯ CTO #6</span>
+              <h3 class="cto-q-title">Контроль Доступу (2FA, RBAC) та Незмінний Журнал Аудиту (Immutable SHA-256 Audit Log)</h3>
+            </div>
+            <span class="cto-verdict-pill">✓ TOTP / WebAuthn 2FA • Захист від правок заднім числом</span>
+          </div>
+          <div class="cto-body">
+            <p>
+              У 1С будь-який користувач із правами може «тихо» перепровести накладну за минулий місяць, змінити собівартість або видалити документ. У OpexMetrix кожен вхід захищений 2FA, а кожна зміна фіксується у криптографічному ланцюжку <strong>Immutable SHA-256 Audit Log</strong>:
+            </p>
+            <div class="cto-grid-2">
+              <div class="spec-box">
+                <div class="spec-box-title">🔐 Автентифікація, 2FA та Рольова Матриця (RBAC):</div>
+                <ul>
+                  <li><strong>Обов'язкова 2FA:</strong> Підтримка TOTP (Google / Microsoft Authenticator) та апаратних ключів <strong>WebAuthn / Passkeys (FaceID, TouchID, YubiKey)</strong>.</li>
+                  <li><strong>Криптографія паролів і сесій:</strong> Хешування <code>Argon2id</code>, захищені <code>JWT HttpOnly Secure</code> токени, автоматичне блокування brute-force та <strong>IP Whitelisting</strong> (доступ лише з офісних IP / VPN).</li>
+                  <li><strong>Гранулярний RBAC:</strong> Окремі контури доступу для Власника, CFO, Головного бухгалтера, Начальника цеху, Комірника та Зовнішнього аудитора (Read-Only).</li>
+                </ul>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-title">⛓️ Незмінний Криптографічний Журнал (Append-Only):</div>
+                <ul>
+                  <li>Таблиця <code>AuditLog</code> працює в режимі <strong>Append-Only</strong> (команди <code>UPDATE</code> та <code>DELETE</code> заблоковані на рівні СУБД PostgreSQL).</li>
+                  <li>Кожен запис містить: <code>User ID</code>, <code>Role</code>, <code>IP-адресу</code>, точний <code>UTC Timestamp</code>, повний <code>JSON Diff (Старе значення → Нове значення)</code> та хеш <code>SHA-256(prev_hash + payload)</code>.</li>
+                  <li>Будь-яка спроба змінити закритий період або підмінити цифру миттєво підсвічується червоним у Кабінеті Власника.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="audit-code-block">
+              <div style="color:#94A3B8; margin-bottom:6px;">// Приклад незмінного криптографічного запису в Immutable Audit Log (PostgreSQL Append-Only)</div>
+              <div>{</div>
+              <div>  "event_id": <span class="hl-blue">"evt_2026_11_29_089412"</span>,</div>
+              <div>  "timestamp_utc": <span class="hl-blue">"2026-11-29T09:14:22.418Z"</span>,</div>
+              <div>  "actor": { "user_id": <span class="hl-green">"usr_cfo_02"</span>, "role": <span class="hl-green">"CHIEF_ACCOUNTANT"</span>, "2fa_verified": <span class="hl-green">true</span>, "ip": <span class="hl-amber">"185.42.118.94"</span> },</div>
+              <div>  "action": <span class="hl-amber">"STOCK_WRITE_OFF_ATTEMPT_IN_LOCKED_PERIOD"</span>, "entity": "WarehouseDocument#INV-2026-1104",</div>
+              <div>  "diff": { "before": { "qty": 1200, "cost_uah": 485000.00 }, "after": { "qty": 1140, "cost_uah": 460750.00 }, "status": <span class="hl-amber">"BLOCKED_BY_CEO_PERIOD_LOCK"</span> },</div>
+              <div>  "prev_hash": "8f9d2c4e1b7a05c3d9e8f1a2b4c6d8e0f2a4b6c8d0e2f4a6b8c0d2e4f6a8b0c2",</div>
+              <div>  "sha256_chain_hash": <span class="hl-green">"3c7a9e1f5b2d8a4c6e0f9b1d3a5c7e9f2b4d6a8c0e2f4a6b8d0c2e4f6a8b0d4e"</span></div>
+              <div>}</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- QUESTION 7 -->
+        <article class="cto-card featured-blue" id="q7">
+          <div class="cto-header">
+            <div class="cto-q-group">
+              <span class="cto-num-badge">ПИТАННЯ CTO #7</span>
+              <h3 class="cto-q-title">Юридичні Гарантії SLA 99.9% у Договорі (Реакція ≤ 15 хв, Відновлення RTO ≤ 30 хв)</h3>
+            </div>
+            <span class="cto-verdict-pill">✓ Фінансова відповідальність у Договорі • 24/7 Моніторинг</span>
+          </div>
+          <div class="cto-body">
+            <p>
+              Наші зобов'язання щодо безперебійної роботи системи фіксуються не на словах, а у юридично зобов'язуючому Додатку SLA (Service Level Agreement) до Договору із прямою фінансовою відповідальністю OpexMetrix:
+            </p>
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th style="width:28%;">Показник SLA у Договорі</th>
+                  <th style="width:22%;">Гарантований Норматив</th>
+                  <th style="width:50%;">Технічне Забезпечення та Фінансова Гарантія</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-green">
+                  <td><strong>Гарантована доступність (Uptime)</strong></td>
+                  <td class="mono" style="font-weight:900; color:#047857;">≥ 99.9% (24/7/365)</td>
+                  <td>Автоматичний Health-Check кожні 30 секунд, контейнеризація Docker та оновлення системи в режимі <strong>Zero-Downtime</strong> без переривання сесій користувачів.</td>
+                </tr>
+                <tr>
+                  <td><strong>Час реакції на критичний інцидент (P1 Incident Response)</strong></td>
+                  <td class="mono" style="font-weight:900; color:#1D4ED8;">≤ 15 хвилин</td>
+                  <td>Виділений канал зв'язку з черговим інженером / DevOps-архітектором (Telegram-бот моніторингу + пряма телефонна лінія).</td>
+                </tr>
+                <tr class="row-green">
+                  <td><strong>Час повного відновлення системи (RTO — Recovery Time Objective)</strong></td>
+                  <td class="mono" style="font-weight:900; color:#047857;">≤ 30 хвилин</td>
+                  <td>Автоматичне перемикання на резервний вузол (Hot-Standby Failover) або миттєве підняття ізольованого контейнера зі знімка за 60 секунд (<code>deploy-tenant-60s.ps1</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Максимальне вікно втрати даних (RPO — Recovery Point Objective)</strong></td>
+                  <td class="mono" style="font-weight:900; color:#1D4ED8;">0 – 5 хвилин</td>
+                  <td>Безперервна потокова реплікація транзакцій PostgreSQL WAL. У разі порушення нормативів SLA клієнт отримує фінансову компенсацію (Service Credits до 100% місячного платежу).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= BOTTOM CONVERSION & TRUST CTA ================= -->
+    <section class="bottom-cta">
+      <div style="max-width: 720px;">
+        <div class="sec-tag" style="margin-bottom:4px;">ZERO-RISK PILOT • ПОЧНІТЬ ІЗ ПІДПИСАННЯ NDA</div>
+        <h2 style="font-size:24px; font-weight:900; color:#0F172A; margin-bottom:8px;">
+          Готові перевірити систему на вашому сервері або на 20 тестових накладних?
+        </h2>
+        <p style="font-size:14.5px; color:#334155;">
+          Завантажте офіційний Двосторонній NDA та Технічний паспорт безпеки для вашого CTO і юриста. Ми підпишемо NDA у «Вчасно» за 2 хвилини до того, як ви покажете першу цифру.
+        </p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <a href="./OpexMetrix_Client_Mutual_NDA_2026.pdf" download class="dl-btn dl-btn-nda">
+          <span>📥 Завантажити Двосторонній NDA (PDF)</span>
+        </a>
+        <a href="./OpexMetrix_Security_SLA_Whitepaper_2026.pdf" download class="dl-btn dl-btn-wp">
+          <span>📄 Завантажити Техпаспорт SLA (PDF)</span>
+        </a>
+        <a href="./site.html" class="nav-btn" style="padding:12px 18px; font-size:14px;">
+          <span>🌐 Повернутися на Офіційний Сайт</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>OpexMetrix (Axiom Core)</strong> • Enterprise Security, Data Ownership &amp; SLA 99.9% Trust Center • Редакція 2026</div>
+      <div style="margin-top:4px;">Архітектор та Правовласник: <strong>Кузьміч Михайло</strong> • Тел.: +380 66 117 67 45 • Email: rockwellcapital1@gmail.com</div>
+    </footer>
+
+  </main>
+
+</body>
+</html>
