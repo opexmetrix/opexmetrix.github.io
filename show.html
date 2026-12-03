@@ -98,14 +98,18 @@
   .nav-btn-green { background: #059669; border-color: #059669; color: #FFFFFF; }
   .nav-btn-green:hover { background: #047857; color: #FFFFFF; }
 
-  /* ================= MOBILE RESPONSIVE (PHONES & TABLETS) ================= */
-  @media screen and (max-width: 1100px) {
+  /* ================= MOBILE RESPONSIVE (PHONES & SMALL TABLETS) ================= */
+  @media screen and (max-width: 768px) {
     body {
-      padding: 116px 10px 32px 10px !important;
+      padding: 0 10px 28px 10px !important;
       gap: 16px !important;
       overflow-x: hidden !important;
     }
     .deck-nav-bar {
+      position: sticky !important;
+      top: 0 !important;
+      width: calc(100% + 20px) !important;
+      margin: 0 -10px 6px -10px !important;
       height: auto !important;
       padding: 8px 10px !important;
       flex-wrap: wrap !important;
@@ -231,9 +235,10 @@
   </div>
   <div style="display:flex;align-items:center;gap:8px;">
     <button type="button" class="nav-btn" onclick="prevSlide()">← Назад</button>
-    <span id="slide-counter" style="font-family:'Consolas',monospace;font-size:13px;font-weight:800;color:#2563EB;min-width:115px;text-align:center;">Всі 14 слайдів</span>
+    <span id="slide-counter" style="font-family:'Consolas',monospace;font-size:13px;font-weight:800;color:#2563EB;min-width:115px;text-align:center;">Всі 15 слайдів</span>
     <button type="button" class="nav-btn" onclick="nextSlide()">Далі →</button>
-    <button type="button" class="nav-btn" id="btn-mode-toggle" onclick="toggleDeckMode()">🖥️ Послайдово (←/→)</button>
+    <button type="button" class="nav-btn" id="btn-mode-toggle" onclick="toggleDeckMode()">🖥️ Послайдово</button>
+    <button type="button" class="nav-btn" onclick="toggleFullScreen()">⛶ Full Screen</button>
   </div>
   <div style="display:flex;align-items:center;gap:8px;">
     <a class="nav-btn" href="./index.html" target="_blank">🌐 Сайт + Book a Call</a>
@@ -314,19 +319,19 @@
     <div class="grid-3">
       <div class="kpi-box green">
         <div class="kpi-num accent-green">$62,000</div>
-        <div class="kpi-lbl">16 платних впроваджень — 100% реінвестовано у розробку ERP</div>
+        <div class="kpi-lbl">16 ранніх MVP-впроваджень (~$3.9k) — 100% реінвестовано у нову ERP</div>
       </div>
       <div class="kpi-box blue">
         <div class="kpi-num accent-blue">-30%</div>
-        <div class="kpi-lbl">Найкращий кейс: скорочення витрат бізнесу вже у 1-й місяць</div>
+        <div class="kpi-lbl">Найкращий кейс: скорочення адмін/облікових витрат та переплат у 1-й місяць</div>
       </div>
       <div class="kpi-box green">
         <div class="kpi-num accent-green">$29k/міс</div>
-        <div class="kpi-lbl">Економія через моїх агентів, частково інтегрованих у систему</div>
+        <div class="kpi-lbl">Операційна економія через автоматизацію й агентів, частково інтегрованих в ERP</div>
       </div>
     </div>
   </div>
-  <div class="foot"><span>Попередня компанія реструктуризована • Зараз ФОП → реструктуризація в чисте ТОВ під раунд</span><span>OpexMetrix • 2026</span></div>
+  <div class="foot"><span>Юрструктура: ФОП → відкриваємо чисте ТОВ під раунд зі 100% IP Assignment</span><span>OpexMetrix • 2026</span></div>
 </div>
 
 <!-- SLIDE 5: PRODUCT-MARKET FIT (SEQUOIA PMF) -->
@@ -349,11 +354,11 @@
 <!-- SLIDE 6: РИНОК -->
 <div class="slide" id="slide-6">
   <div class="top-row">
-    <span class="pill">06 • РИНОК (GLOBAL BY DEFAULT)</span>
+    <span class="pill">06 • РИНОК (УКРАЇНА + ЕКСПАНСІЯ ЄС)</span>
     <span class="slide-num">06 / 10</span>
   </div>
   <div class="main-center">
-    <h2><span class="accent-blue">$561.6M ARR</span> у регіоні та глобальне масштабування On-Premise ERP</h2>
+    <h2><span class="accent-blue">$918M ARR</span> в Україні та експансія на заводи Східної Європи</h2>
     <div class="grid-3">
       <div class="kpi-box">
         <div class="kpi-num">$73B→$120B</div>
@@ -361,15 +366,15 @@
       </div>
       <div class="kpi-box blue">
         <div class="kpi-num accent-blue">51,000+</div>
-        <div class="kpi-lbl">Компаній в Україні + заводи Польщі, Словаччини й Балтії (Східна Європа)</div>
+        <div class="kpi-lbl">Компаній в Україні (51k × $18k ARR = $918M) + заводи PL/SK/Балтії</div>
       </div>
       <div class="kpi-box green">
         <div class="kpi-num accent-green">$13.16M</div>
-        <div class="kpi-lbl">Цільовий ARR за 24 міс — це лише 1.4% базового ринку</div>
+        <div class="kpi-lbl">Цільовий ARR за 24 міс — це лише 1.4% українського ринку (731 компанія)</div>
       </div>
     </div>
   </div>
-  <div class="foot"><span>Архітектура Global by Default: швидка локалізація під податкові стандарти ЄС (PL/SK) • Додаток A1</span><span>OpexMetrix • 2026</span></div>
+  <div class="foot"><span>Експансія в ЄС (PL/SK) — локалізація під JPK_VAT / KSeF після валідації в Україні • Додаток A1</span><span>OpexMetrix • 2026</span></div>
 </div>
 
 <!-- SLIDE 7: КОНКУРЕНТИ -->
@@ -383,7 +388,7 @@
     <ul class="big-bullets">
       <li><strong>1С / BAS:</strong> російське коріння, легка підробка цифр заднім числом і $2k+/міс на програмістів.</li>
       <li><strong>SAP / Odoo Cloud:</strong> дані в чужій хмарі, запуск 6–18 місяців і чек від €50,000 до €250,000.</li>
-      <li class="green"><strong>OpexMetrix:</strong> On-Premise на сервері клієнта + запуск за 2–14 днів + блок відкатів і автоматизація цеху/складу.</li>
+      <li class="green"><strong>OpexMetrix:</strong> подвійний запис, парсер брудних баз 1С, блок відкатів і закритий On-Premise контур за 2–14 днів.</li>
     </ul>
   </div>
   <div class="foot"><span>Високий Switching Cost тримає клієнта на ERP 10+ років • Деталі в Додатку A2</span><span>OpexMetrix • 2026</span></div>
@@ -400,15 +405,15 @@
     <div class="grid-3">
       <div class="kpi-box blue">
         <div class="kpi-num accent-blue">$17,000</div>
-        <div class="kpi-lbl">Середній платіж за On-Premise запуск (одразу перекриває $5,000 CAC)</div>
+        <div class="kpi-lbl">Середній платіж за повний On-Premise запуск (перекриває $5,000 CAC)</div>
       </div>
       <div class="kpi-box green">
         <div class="kpi-num accent-green">$1,500/міс</div>
         <div class="kpi-lbl">Ліцензія та супровід ($18,000 ARR) з валовою маржею 95%</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-num">30.4x</div>
-        <div class="kpi-lbl">Відношення 5-річного LTV ($152k) до прямого CAC ($5k)</div>
+        <div class="kpi-num">21.4x</div>
+        <div class="kpi-lbl">5-річний LTV ($107k = $17k + 5×$18k) до прямого CAC ($5k)</div>
       </div>
     </div>
   </div>
@@ -424,12 +429,12 @@
   <div class="main-center">
     <h2><span class="accent-blue">7 осіб без офісів</span> — жорстка фінансова дисципліна</h2>
     <ul class="big-bullets">
-      <li><strong>Михайло Кузьмич (Founder &amp; CEO, 18 років):</strong> 100% власник IP, архітектор ERP. Фіксована ЗП CEO у бюджеті раунду — <strong>$3,000/міс</strong>.</li>
+      <li><strong>Михайло Кузьміч (Founder &amp; CEO, 18 років):</strong> 100% власник IP, архітектор ERP. Фіксована ЗП CEO у бюджеті раунду — <strong>$3,000/міс</strong>.</li>
       <li class="green"><strong>Комерція (Діана + 4 сейлзи):</strong> $0 фіксованої ставки — отримують % виключно з оплачених угод.</li>
       <li><strong>2 технічних ліди (розробка):</strong> працюють по проєктній оплаті за результат (без частки в компанії; після раунду: <strong>90% Засновник / 10% Інвестор</strong>).</li>
     </ul>
   </div>
-  <div class="foot"><span>$0 на оренду офісу • Реструктуризація з ФОП у чисте ТОВ під закриття раунду</span><span>OpexMetrix • 2026</span></div>
+  <div class="foot"><span>$0 на оренду офісу • 100% IP Assignment від засновника і розробників вноситься в ТОВ до закриття раунду</span><span>OpexMetrix • 2026</span></div>
 </div>
 
 <!-- SLIDE 10: ЗАПИТ ТА МУЛЬТИПЛІКАТОР ВІД ВИРУЧКИ -->
@@ -446,23 +451,23 @@
         <div class="kpi-lbl">ARR на 12-й місяць (86 клієнтів • Тригер Series A)</div>
       </div>
       <div class="kpi-box green">
-        <div class="kpi-num accent-green">$13.16M</div>
-        <div class="kpi-lbl">ARR на 24-й місяць (731 клієнт • Ріст виручки 8.5x/рік)</div>
+        <div class="kpi-num accent-green">70% / 30%</div>
+        <div class="kpi-lbl">$350k — продажі та GTM • $150k — інженери, впровадження та ЗП CEO ($3k/міс)</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-num">$105M+</div>
-        <div class="kpi-lbl">Оцінка за мультиплікатором 8x–12x ARR на M24 (1% = $50k сьогодні)</div>
+        <div class="kpi-num">8x–10x</div>
+        <div class="kpi-lbl">Венчурний мультиплікатор до ARR на M24 ($13.16M ARR • 1% = $50k сьогодні)</div>
       </div>
     </div>
   </div>
-  <div class="foot"><span>70% ($350k) — продажі/GTM • 30% ($150k) — розробка + ЗП CEO ($3k/міс) • Далі: Appendix A1–A4</span><span>rockwellcapital1@gmail.com • +380 66 117 67 45</span></div>
+  <div class="foot"><span>Далі: Appendix A1–A5 (Фінмодель, Конкуренти, GTM, Cap Table, Відповіді на гострі питання Q&amp;A)</span><span>rockwellcapital1@gmail.com • +380 66 117 67 45</span></div>
 </div>
 
 <!-- ================= APPENDIX A1: REVENUE GROWTH SCENARIOS ================= -->
 <div class="slide" id="app-1">
   <div class="top-row">
     <span class="pill">APPENDIX A1 • СЦЕНАРІЇ РОСТУ ВИРУЧКИ ТА ARR (24 МІСЯЦІ)</span>
-    <span class="slide-num">A1 / A4</span>
+    <span class="slide-num">A1 / A5</span>
   </div>
   <div class="main-center">
     <h2>Траєкторія росту ARR (оцінка софтверного бізнесу від виручки)</h2>
@@ -485,7 +490,7 @@
 <div class="slide" id="app-2">
   <div class="top-row">
     <span class="pill">APPENDIX A2 • ДЕТАЛЬНЕ ПОРІВНЯННЯ З КОНКУРЕНТАМИ</span>
-    <span class="slide-num">A2 / A4</span>
+    <span class="slide-num">A2 / A5</span>
   </div>
   <div class="main-center">
     <table class="app-table">
@@ -509,10 +514,10 @@
 <div class="slide" id="app-3">
   <div class="top-row">
     <span class="pill pill-green">APPENDIX A3 • GTM-СТРАТЕГІЯ ТА ОНБОРДИНГ КЛІЄНТА</span>
-    <span class="slide-num">A3 / A4</span>
+    <span class="slide-num">A3 / A5</span>
   </div>
   <div class="main-center">
-    <h2>Воронка залучення: $5,000 CAC → +$30,000 Net Cash у День 1</h2>
+    <h2>Воронка залучення: $5,000 CAC → +$12k у День 1 (+$30k за Рік 1)</h2>
     <div class="grid-3">
       <div class="kpi-box">
         <div style="font-size:12pt;font-weight:800;color:#2563EB;margin-bottom:6px;">КАНАЛ 1 • COLD + ЕКСПОРТ (ЄС)</div>
@@ -535,15 +540,15 @@
 <div class="slide" id="app-4">
   <div class="top-row">
     <span class="pill">APPENDIX A4 • CAP TABLE, ВИКОРИСТАННЯ КОШТІВ І ПОСИЛАННЯ</span>
-    <span class="slide-num">A4 / A4</span>
+    <span class="slide-num">A4 / A5</span>
   </div>
   <div class="grid-2">
     <div style="display:flex;flex-direction:column;gap:14px;">
       <table class="app-table">
-        <thead><tr><th>Акціонер Post-Round (нове ТОВ)</th><th>Акцій (@ $0.50)</th><th>Частка</th></tr></thead>
+        <thead><tr><th>Учасник Post-Round (нове ТОВ)</th><th>Оцінка частки</th><th>Частка</th></tr></thead>
         <tbody>
-          <tr><td><strong>Михайло Кузьміч (Sole Founder)</strong></td><td>9,000,000</td><td><strong>90.0%</strong></td></tr>
-          <tr class="tr-hi"><td><strong>Ангельський раунд ($500k)</strong></td><td><strong>1,000,000</strong></td><td><strong>10.0% ($50k = 1%)</strong></td></tr>
+          <tr><td><strong>Михайло Кузьміч (Sole Founder)</strong></td><td>$4,500,000</td><td><strong>90.0%</strong></td></tr>
+          <tr class="tr-hi"><td><strong>Ангельський раунд ($500k)</strong></td><td><strong>$500,000</strong></td><td><strong>10.0% ($50k = 1%)</strong></td></tr>
         </tbody>
       </table>
       <div class="kpi-box" style="padding:14px 18px;">
@@ -555,14 +560,31 @@
       <div style="font-size:13pt;font-weight:800;color:#2563EB;margin-bottom:10px;">ЖИВІ ПОСИЛАННЯ ПРОДУКТУ:</div>
       <div style="font-size:12pt;line-height:1.8;color:#0F172A;">
         🌐 <strong>Лендінг + Book a Call:</strong> <span style="font-size:10pt;color:#475569;">opexmetrix.github.io</span><br>
-        🛡️ <strong>Центр Безпеки (SLA 99.9%):</strong> <span style="font-size:10pt;color:#475569;">/security.html</span><br>
+        🛡️ <strong>Центр Безпеки (On-Premise):</strong> <span style="font-size:10pt;color:#475569;">/security.html</span><br>
         ⚡ <strong>Жива ERP (Інтерактив):</strong> <span style="font-size:10pt;color:#475569;">/erp.html</span><br>
-        🏢 <strong>Юрструктура:</strong> ФОП → реструктуризація в ТОВ під раунд<br><br>
+        🏢 <strong>Юрструктура:</strong> ФОП → реструктуризація в чисте ТОВ під раунд<br><br>
         📞 <strong>+380 66 117 67 45</strong> • rockwellcapital1@gmail.com
       </div>
     </div>
   </div>
-  <div class="foot"><span>Оформлення: ТОВ + SHA / Post-Money SAFE (Cap $5M), 1x Liq Pref, Pro-Rata</span><span>Appendix</span></div>
+  <div class="foot"><span>Оформлення: нове ТОВ (100% передача IP) + корпоративний договір / Дія.Сіті</span><span>Appendix</span></div>
+</div>
+
+<!-- ================= APPENDIX A5: ВІДПОВІДІ НА ЗАПИТАННЯ ІНВЕСТОРІВ (Q&A) ================= -->
+<div class="slide" id="app-5">
+  <div class="top-row">
+    <span class="pill pill-dark">APPENDIX A5 • ВІДПОВІДІ НА ГОСТРІ ЗАПИТАННЯ ІНВЕСТОРІВ (Q&amp;A)</span>
+    <span class="slide-num">A5 / A5</span>
+  </div>
+  <div class="main-center">
+    <ul class="big-bullets" style="gap:14px;">
+      <li style="font-size:17pt;"><strong>Чому цю ERP не можна «завайбкодити»?</strong> Це не UI-форма, а подвійний бухгалтерський запис, партійний облік, парсер брудних баз 1С і незмінне ядро PostgreSQL. Помилка в 1% зупиняє завод — бізнес купує надійність і 16 бойових впроваджень.</li>
+      <li class="green" style="font-size:17pt;"><strong>Чому чек виріс із $3.9k (16 пілотів) до $35k/рік?</strong> Перші 16 угод ($62k) — ранні MVP-модулі. Зараз продаємо повний On-Premise пакет ERP (склад + цех + фінанси), що економить клієнту до 30% витрат і окупається за 1–2 місяці.</li>
+      <li style="font-size:17pt;"><strong>Де $62k і чому ФОП → ТОВ?</strong> Усі $62k пішли в R&amp;D системи, стара компанія реструктуризована без боргів. Під захід інвестора відкриваємо чисте ТОВ із 100% передачею IP.</li>
+      <li class="green" style="font-size:17pt;"><strong>Чому On-Premise і локальний OCR?</strong> Власники заводів і закритих виробництв не віддають реальну маржу в чужу хмару. Локальний контур знімає страх витоку і закриває угоди в рази швидше.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Підготовлено спеціально до ефіру «Гроші на стіл» #5 • 03.12.2026</span><span>Appendix Q&amp;A</span></div>
 </div>
 
 
@@ -572,14 +594,22 @@
   function updateSlides() {
     const isDeck = document.body.classList.contains('deck-mode');
     const c = document.getElementById('slide-counter');
-    if (!isDeck) { c.textContent = 'Всі 14 слайдів'; slides.forEach(s => s.classList.remove('active-slide')); return; }
+    if (!isDeck) { c.textContent = `Всі ${slides.length} слайдів`; slides.forEach(s => s.classList.remove('active-slide')); return; }
     slides.forEach((s, i) => s.classList.toggle('active-slide', i === curSlide));
     c.textContent = `Слайд ${curSlide + 1} / ${slides.length}`;
   }
   function toggleDeckMode() {
     const isDeck = document.body.classList.toggle('deck-mode');
-    document.getElementById('btn-mode-toggle').textContent = isDeck ? '📜 Всі 14 слайдів' : '🖥️ Послайдово (←/→)';
+    document.getElementById('btn-mode-toggle').textContent = isDeck ? `📜 Всі ${slides.length}` : '🖥️ Послайдово';
     updateSlides();
+  }
+  function toggleFullScreen() {
+    if (!document.fullscreenElement) {
+      if (!document.body.classList.contains('deck-mode')) toggleDeckMode();
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
   }
   function nextSlide() {
     if (!document.body.classList.contains('deck-mode')) toggleDeckMode();
