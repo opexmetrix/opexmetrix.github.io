@@ -549,7 +549,123 @@
     font-size: 10.5pt;
   }
 
+
+  /* ================= MOBILE RESPONSIVE (PHONES & TABLETS) ================= */
+  @media screen and (max-width: 1100px) {
+    body {
+      padding: 108px 12px 32px 12px !important;
+      gap: 18px !important;
+      overflow-x: hidden !important;
+    }
+    .deck-nav-bar {
+      height: auto !important;
+      padding: 8px 12px !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+      justify-content: center !important;
+    }
+    .deck-nav-bar > div {
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 6px !important;
+    }
+    .nav-btn {
+      font-size: 12px !important;
+      padding: 6px 10px !important;
+    }
+    .slide {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      min-height: auto !important;
+      padding: 20px 16px !important;
+      gap: 14px !important;
+      border-radius: 14px !important;
+      overflow: visible !important;
+    }
+    .top-row {
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+    .pill {
+      font-size: 10.5px !important;
+      padding: 4px 10px !important;
+    }
+    .slide-num {
+      font-size: 11px !important;
+    }
+    h1 {
+      font-size: 23px !important;
+      line-height: 1.2 !important;
+      white-space: normal !important;
+    }
+    h2 {
+      font-size: 20px !important;
+      line-height: 1.22 !important;
+    }
+    h3 {
+      font-size: 16px !important;
+    }
+    .sub {
+      font-size: 13.5px !important;
+    }
+    .big-bullets {
+      gap: 12px !important;
+    }
+    .big-bullets li {
+      font-size: 15.5px !important;
+      padding-left: 14px !important;
+      border-left-width: 4px !important;
+    }
+    .grid-2, .grid-2-eq, .grid-3, .grid-4 {
+      grid-template-columns: 1fr !important;
+      gap: 12px !important;
+    }
+    .kpi-box, .card {
+      padding: 14px 16px !important;
+    }
+    .kpi-num, .big-num {
+      font-size: 26px !important;
+    }
+    .kpi-lbl, .desc {
+      font-size: 13.5px !important;
+    }
+    .shot-img {
+      height: auto !important;
+      max-height: 240px !important;
+    }
+    table, .app-table {
+      display: block !important;
+      width: 100% !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      font-size: 12px !important;
+    }
+    th, td {
+      padding: 8px 10px !important;
+      white-space: nowrap !important;
+    }
+    .foot {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 4px !important;
+      font-size: 11px !important;
+    }
+    .inv-calc-box {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 16px !important;
+    }
+    .inv-calc-box > div:last-of-type {
+      grid-template-columns: 1fr !important;
+    }
+    .svg-box svg {
+      width: 100% !important;
+      height: auto !important;
+    }
+  }
 </style>
+
 </head>
 <body>
 
@@ -570,7 +686,7 @@
     <a class="nav-btn" href="./erp.html" target="_blank">⚡ Жива ERP</a>
     <a class="nav-btn" href="./pitch.html" target="_blank">🧮 Калькулятор Клієнта</a>
     <a class="nav-btn" href="./miltech.html" target="_blank">🛡️ MilTech</a>
-    <a class="nav-btn nav-btn-green" href="./OpexMetrix_Investor_Pitch_Deck_2026.pdf" download>📥 Завантажити PDF</a>
+    <a class="nav-btn nav-btn-green" href="./OpexMetrix_Investor_Pitch_Deck_2026.pdf" download="OpexMetrix_Investor_Pitch_Deck_2026.pdf" target="_blank" rel="noopener">📥 Завантажити PDF</a>
   </div>
 </div>
 
