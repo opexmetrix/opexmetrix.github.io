@@ -32,7 +32,7 @@
         {
           id: 'call-101',
           time: '11:42 Сьогодні',
-          clientName: 'ТОВ "Епіцентр К" (Центральний офіс)',
+          clientName: 'ТОВ "Будмаркет Північ" (Центральний офіс)',
           phone: '+380 44 206-01-11',
           manager: 'Віталій С. (SDR 1)',
           duration: '3 хв 48 сек',
@@ -64,7 +64,7 @@
         {
           id: 'call-103',
           time: '09:30 Сьогодні',
-          clientName: 'ТОВ "Сільпо-Фуд"',
+          clientName: 'ТОВ "Продторг-Фуд"',
           phone: '+380 44 496-32-00',
           manager: 'Олександр К. (Head of Sales)',
           duration: '5 хв 12 сек',
@@ -197,14 +197,14 @@
         paid: true
       }
     ],
-    holdingEntity: 'ALKOM_TD',
+    holdingEntity: 'ORTHOLINE_TD',
     ledgerSeq: 9428,
     ledgerEntries: [
       {
         id: 'JL-9428',
         time: '14:52:18.042',
         doc: 'ВН-2026-841 / ПН ЄРПН',
-        desc: 'Реалізація промислових енергомодулів ПЕМ-400 (5 од.) — ТОВ "Епіцентр К"',
+        desc: 'Реалізація промислових енергомодулів ПЕМ-400 (5 од.) — ТОВ "Будмаркет Північ"',
         entity: 'ТОВ "ОпексМетрікс Індастріал"',
         dt: '361 Розрахунки з покупцями',
         dtCode: '361',
@@ -264,7 +264,7 @@
         id: 'JL-9423',
         time: '13:50:11.290',
         doc: 'БВ-8819 / Приват24',
-        desc: 'Надходження безготівкової оплати від покупця ТОВ "Метінвест-Промсервіс"',
+        desc: 'Надходження безготівкової оплати від покупця ТОВ "Металпром-Сервіс"',
         entity: 'ТОВ "Торговий Дім Альфа-Груп"',
         dt: '311 Поточні рахунки в UAH',
         dtCode: '311',
@@ -317,7 +317,7 @@
       {
         id: 'line-1',
         name: 'Лінія ЧПК №1 • Лазерний комплекс Trumpf TruLaser 5030 Fiber',
-        orderTitle: 'Наряд #MES-904 • Корпуси енергомодулів ПЕМ-400 (ТОВ "Епіцентр К")',
+        orderTitle: 'Наряд #MES-904 • Корпуси енергомодулів ПЕМ-400 (ТОВ "Будмаркет Північ")',
         operator: 'Савченко М. (Зміна А • QR #OP-14)',
         oee: 94.2,
         cycleSec: 38,
@@ -330,7 +330,7 @@
       {
         id: 'line-2',
         name: 'Лінія ЧПК №2 • 5-осьовий фрезерний центр DMG MORI CMX 1100V',
-        orderTitle: 'Наряд #MES-905 • Приводні вузли конвеєра КС-1200 (Метінвест-Промсервіс)',
+        orderTitle: 'Наряд #MES-905 • Приводні вузли конвеєра КС-1200 (Металпром-Сервіс)',
         operator: 'Кравчук В. (Зміна А • QR #OP-08)',
         oee: 91.8,
         cycleSec: 112,
@@ -396,7 +396,7 @@
     dealerCredits: [
       {
         id: 'dl-1',
-        name: 'ТОВ "Епіцентр К" (Національна мережа B2B)',
+        name: 'ТОВ "Будмаркет Північ" (Національна мережа B2B)',
         segment: 'Key Account • VIP',
         kam: 'Коваленко О. (Head of KAM)',
         limitUah: 5000000,
@@ -416,7 +416,7 @@
       },
       {
         id: 'dl-3',
-        name: 'ТОВ "Метінвест-Промсервіс" (Промислові контракти)',
+        name: 'ТОВ "Металпром-Сервіс" (Промислові контракти)',
         segment: 'Key Account • Промисловість',
         kam: 'Коваленко О. (Head of KAM)',
         limitUah: 8000000,
@@ -650,7 +650,7 @@
     companyLogs: [
       { time: '09:14:22', role: 'STAFF (Комірник)', module: 'Склад QR', sheet: 'Склад_QR_ТМЦ', action: 'Скановано 4820010400016 -> Прихід RAW-MDF-16 (+45 лист)', amount: 55800 },
       { time: '10:42:05', role: 'STAFF (Менеджер)', module: 'CRM / SIP', sheet: 'CRM_Дзвінки_Угоди', action: 'Авто-створено/оновлено картку ТОВ "БудМаркет Поділля" (Вхідний дзвінок)', amount: 264000 },
-      { time: '14:52:18', role: 'CHIEF_ACCOUNTANT', module: 'Облік / ОСВ', sheet: 'Проводки_ОСВ_ДЗКЗ', action: 'Проводка JL-9428: Дт 361 Кт 701 (ТОВ "Епіцентр К")', amount: 460000 }
+      { time: '14:52:18', role: 'CHIEF_ACCOUNTANT', module: 'Облік / ОСВ', sheet: 'Проводки_ОСВ_ДЗКЗ', action: 'Проводка JL-9428: Дт 361 Кт 701 (ТОВ "Будмаркет Північ")', amount: 460000 }
     ],
     hiddenExcelMirror: {
       CRM_Дзвінки_Угоди: [
@@ -695,7 +695,7 @@
       typeBadge: 'Договір поставки B2B + Специфікація',
       source: 'Файл із ПК (PDF, 4 стор.)',
       docNumber: 'ДП-2026/114 від 26.10.2026',
-      counterparty: 'ТОВ "Епіцентр К"',
+      counterparty: 'ТОВ "Будмаркет Північ"',
       edrpou: '32490244',
       amount: 920000,
       vatAmount: 153333.33,
@@ -771,7 +771,7 @@
       docNumber: 'ДП-2026/114 від 26.10.2026',
       source: 'Файл ПК (PDF)',
       typeBadge: 'Договір поставки B2B',
-      counterparty: 'ТОВ "Епіцентр К"',
+      counterparty: 'ТОВ "Будмаркет Північ"',
       edrpou: '32490244',
       ecosystemLink: 'Партія ПЕМ-400 (10 од.) • Цех MES / Резерв Рах. 26',
       amount: 920000,
@@ -817,8 +817,8 @@
   ];
 
   const HOLDING_ENTITIES = {
-    ALKOM_TD: {
-      badge: 'ТОВ "ТД Алком" (Виробництво ортопедії • Салони ORTOS • Аптечна мережа)',
+    ORTHOLINE_TD: {
+      badge: 'ТОВ "ТД Ортолайн" (Виробництво ортопедії • Салони ORTHOSALON • Аптечна мережа)',
       cashBalance: 14850000,
       revenue: 28500000,
       cogs: 16200000,
@@ -826,8 +826,8 @@
       taxes: 1850000,
       receivables: 4920000
     },
-    ALKOM: {
-      badge: 'ТОВ "ТД Алком" (Виробництво ортопедії • Салони ORTOS • Аптечна мережа)',
+    ORTHOLINE: {
+      badge: 'ТОВ "ТД Ортолайн" (Виробництво ортопедії • Салони ORTHOSALON • Аптечна мережа)',
       cashBalance: 14850000,
       revenue: 28500000,
       cogs: 16200000,
@@ -928,13 +928,13 @@
   };
 
   const NICHE_PROFILES = {
-    ALKOM: {
+    ORTHOLINE: {
       badge: 'Медичні вироби • Ортопедія • Компресійний трикотаж',
-      shortName: 'ТД Алком (Виробництво + ORTOS + Аптеки)',
+      shortName: 'ТД Ортолайн (Виробництво + ORTHOSALON + Аптеки)',
       salesHint: 'Накладна з серіями Lot/Batch + Сертифікати ДПС/Держлікслужби',
       defaultDocType: 'WAYBILL',
       summary:
-        'Адаптовано під ТОВ «ТД «Алком»: наскрізний партійний облік (Lot/Batch), матриця SKU (Модель × Розмір × Клас × Колір), клімат-контроль WMS, стенд градуйованого тиску та аптечна дистрибуція (АНЦ, Подорожник, ORTOS).'
+        'Адаптовано під ТОВ «ТД «Ортолайн»: наскрізний партійний облік (Lot/Batch), матриця SKU (Модель × Розмір × Клас × Колір), клімат-контроль WMS, стенд градуйованого тиску та аптечна дистрибуція (МедАптека, Фармалайн, ORTHOSALON).'
     },
     TRADE: {
       badge: 'Оптова та роздрібна торгівля',
@@ -1375,44 +1375,44 @@
 
   // ─── 1. ГОЛОВНА (ПУЛЬС ХОЛДИНГУ ТА КОНСОЛІДАЦІЯ) ──────────────────────────
   
-  // ─── Turnkey Profile: ТОВ «ТД «Алком» (Медичні вироби, MES, ORTOS) ───────────
-  function applyAlkomProfile() {
-    state.holdingEntity = 'ALKOM_TD';
+  // ─── Turnkey Profile: ТОВ «ТД «Ортолайн» (Медичні вироби, MES, ORTHOSALON) ───────────
+  function applyOrtholineProfile() {
+    state.holdingEntity = 'ORTHOLINE_TD';
     state.activeNiche = 'PRODUCTION';
 
-    // Matrix SKU Inventory with real Alkom models & Batch/Lot
+    // Matrix SKU Inventory with real Ortholine models & Batch/Lot
     state.stockItems = [
       { sku: 'RAW-SILICONE-MED', barcode: '4820010400101', itemName: 'Силікон медичний біосумісний рідкий A+B (ISO 10993)', category: 'Товари та сировина', unit: 'кг', qty: 480, unitPrice: 1850, sellPrice: 2600, minThreshold: 150, lastDocId: 'DOC-ALK-SILICONE' },
       { sku: 'RAW-ELAST-ROICA', barcode: '4820010400118', itemName: 'Нитки компресійні еластомерні Roica/Lycra (бобіни кл. 2)', category: 'Товари та сировина', unit: 'кг', qty: 820, unitPrice: 1420, sellPrice: 1980, minThreshold: 200, lastDocId: 'DOC-ALK-SILICONE' },
       { sku: 'RAW-ALUM-STAY', barcode: '4820010400125', itemName: 'Ребра жорсткості алюмінієві профільовані (4 шт/к-т)', category: 'POS та комплектуючі', unit: 'к-т', qty: 1250, unitPrice: 145, sellPrice: 220, minThreshold: 300, lastDocId: 'DOC-ALK-SILICONE' },
-      { sku: 'FIN-BAN-2045-M', barcode: '4820010400132', itemName: 'Бандаж поперековий напівжорсткий Алком 2045 (р. M, беж) • LOT-2026-AK048', category: 'Обладнання та техніка', unit: 'шт', qty: 340, unitPrice: 720, sellPrice: 1350, minThreshold: 100, lastDocId: 'DOC-ALK-104' },
-      { sku: 'FIN-STOCK-6052-L', barcode: '4820010400149', itemName: 'Панчохи компресійні 2 клас (23-32 мм) Алком 6052 (р. L) • LOT-2026-TC112', category: 'Обладнання та техніка', unit: 'пар', qty: 415, unitPrice: 890, sellPrice: 1680, minThreshold: 120, lastDocId: 'DOC-ALK-104' },
-      { sku: 'FIN-KNEE-3023-XL', barcode: '4820010400156', itemName: 'Ортез колінний з силіконовим кільцем Алком 3023 (р. XL) • LOT-2026-KN033', category: 'Обладнання та техніка', unit: 'шт', qty: 195, unitPrice: 980, sellPrice: 1890, minThreshold: 50, lastDocId: 'DOC-ALK-104' },
+      { sku: 'FIN-BAN-2045-M', barcode: '4820010400132', itemName: 'Бандаж поперековий напівжорсткий Ортолайн 2045 (р. M, беж) • LOT-2026-AK048', category: 'Обладнання та техніка', unit: 'шт', qty: 340, unitPrice: 720, sellPrice: 1350, minThreshold: 100, lastDocId: 'DOC-ALK-104' },
+      { sku: 'FIN-STOCK-6052-L', barcode: '4820010400149', itemName: 'Панчохи компресійні 2 клас (23-32 мм) Ортолайн 6052 (р. L) • LOT-2026-TC112', category: 'Обладнання та техніка', unit: 'пар', qty: 415, unitPrice: 890, sellPrice: 1680, minThreshold: 120, lastDocId: 'DOC-ALK-104' },
+      { sku: 'FIN-KNEE-3023-XL', barcode: '4820010400156', itemName: 'Ортез колінний з силіконовим кільцем Ортолайн 3023 (р. XL) • LOT-2026-KN033', category: 'Обладнання та техніка', unit: 'шт', qty: 195, unitPrice: 980, sellPrice: 1890, minThreshold: 50, lastDocId: 'DOC-ALK-104' },
       { sku: 'FIN-INSOLE-COMF', barcode: '4820010400163', itemName: 'Устілка ортопедична індивідуальна каркасна Comfort (р. 41-42)', category: 'Обладнання та техніка', unit: 'пар', qty: 280, unitPrice: 420, sellPrice: 850, minThreshold: 80, lastDocId: 'DOC-ALK-104' }
     ];
 
-    // Omnichannel CRM Deals: Pharmacy Chains + ORTOS Salons + MedCenters
+    // Omnichannel CRM Deals: Pharmacy Chains + ORTHOSALON Salons + MedCenters
     state.crmDeals = [
       {
         id: 'CRM-ALK-101',
         origin: 'INBOUND_CALL',
-        client: 'Аптечна мережа «АНЦ» (ТОВ "Аптека-Магнолія")',
+        client: 'Аптечна мережа «МедАптека» (ТОВ "Аптека-Магнолія")',
         edrpou: '36453412',
         contact: 'Григоренко В.С. (Керівник закупівель)',
         phone: '+380 44 593-11-20',
-        subject: 'Поставка компресійного трикотажу 2 класу Алком 6052 (1200 пар) + бандажі 2045',
+        subject: 'Поставка компресійного трикотажу 2 класу Ортолайн 6052 (1200 пар) + бандажі 2045',
         amount: 1850000,
         stage: 'PROPOSAL',
         note: 'Звірено ліміт залишків. Підтверджено наявність сертифікатів відповідності Держлікслужби',
         docId: 'DOC-ALK-104',
         callHistory: [
-          { time: '11:15 Сьогодні', dir: 'Вхідний (SIP)', duration: '4 хв 12 сек', summary: 'Погодили специфікацію відвантаження збірної палети на центральний аптечний хаб АНЦ у Броварах.' }
+          { time: '11:15 Сьогодні', dir: 'Вхідний (SIP)', duration: '4 хв 12 сек', summary: 'Погодили специфікацію відвантаження збірної палети на центральний аптечний хаб МедАптека у Броварах.' }
         ]
       },
       {
         id: 'CRM-ALK-102',
         origin: 'MANUAL',
-        client: 'Мережа ортопедичних салонів «ORTOS» (14 салонів)',
+        client: 'Мережа ортопедичних салонів «ORTHOSALON» (14 салонів)',
         edrpou: '39201488',
         contact: 'Ковальчук О.М. (Директор роздробу)',
         phone: '+380 67 441-20-05',
@@ -1428,11 +1428,11 @@
       {
         id: 'CRM-ALK-103',
         origin: 'OUTBOUND_CALL',
-        client: 'Аптечна мережа «Подорожник» (ТОВ "Соломія-Сервіс")',
+        client: 'Аптечна мережа «Фармалайн» (ТОВ "Фарма-Сервіс")',
         edrpou: '37291044',
         contact: 'Демченко М.П. (Категорійний менеджер)',
         phone: '+380 32 297-55-10',
-        subject: 'Квартальний тендер на бандажну та післяопераційну групу Алком (850 аптек)',
+        subject: 'Квартальний тендер на бандажну та післяопераційну групу Ортолайн (850 аптек)',
         amount: 1420000,
         stage: 'NEGOTIATION',
         note: 'Погоджено графік поставок раз на 14 днів із відстрочкою 21 день',
@@ -1448,7 +1448,7 @@
         edrpou: '31821094',
         contact: 'Д-р Мельник В.В.',
         phone: '+380 44 495-28-88',
-        subject: 'Ортези колінні Алком 3023 та післяопераційні бандажі (VIP стаціонар)',
+        subject: 'Ортези колінні Ортолайн 3023 та післяопераційні бандажі (VIP стаціонар)',
         amount: 385000,
         stage: 'NEW',
         note: 'Візит медичного представника (MedRep) завершився запитом на договір',
@@ -1459,19 +1459,19 @@
       }
     ];
 
-    // Alkom Orders
+    // Ortholine Orders
     state.orders = [
       {
         id: 'ord-alk-104',
-        orderNumber: 'INV-2026-ALK104',
+        orderNumber: 'INV-2026-ORT104',
         date: '16.11.2026',
-        clientName: 'Аптечна мережа «АНЦ» (ТОВ "Аптека-Магнолія")',
+        clientName: 'Аптечна мережа «МедАптека» (ТОВ "Аптека-Магнолія")',
         clientEdrpou: '36453412',
-        itemsSummary: 'Панчохи компресійні 2 кл. Алком 6052 (500 пар), Бандажі 2045 (300 шт)',
+        itemsSummary: 'Панчохи компресійні 2 кл. Ортолайн 6052 (500 пар), Бандажі 2045 (300 шт)',
         items: [
-          { name: 'Панчохи компресійні 2 клас Алком 6052 (р. L, карамель, серія LOT-2026-TC112)', unit: 'пар', qty: 500, price: 1680, cost: 890 },
-          { name: 'Бандаж попереково-крижовий напівжорсткий Алком 2045 (р. M, серія LOT-2026-AK048)', unit: 'шт.', qty: 300, price: 1350, cost: 720 },
-          { name: 'Ортез колінний з шарнірами Алком 3023 (р. XL)', unit: 'шт.', qty: 100, price: 1890, cost: 980 }
+          { name: 'Панчохи компресійні 2 клас Ортолайн 6052 (р. L, карамель, серія LOT-2026-TC112)', unit: 'пар', qty: 500, price: 1680, cost: 890 },
+          { name: 'Бандаж попереково-крижовий напівжорсткий Ортолайн 2045 (р. M, серія LOT-2026-AK048)', unit: 'шт.', qty: 300, price: 1350, cost: 720 },
+          { name: 'Ортез колінний з шарнірами Ортолайн 3023 (р. XL)', unit: 'шт.', qty: 100, price: 1890, cost: 980 }
         ],
         totalAmount: 1434000,
         costAmount: 759000,
@@ -1481,14 +1481,14 @@
       },
       {
         id: 'ord-alk-105',
-        orderNumber: 'INV-2026-ALK105',
+        orderNumber: 'INV-2026-ORT105',
         date: '16.11.2026',
-        clientName: 'Мережа ортопедичних салонів «ORTOS» (Поповнення)',
+        clientName: 'Мережа ортопедичних салонів «ORTHOSALON» (Поповнення)',
         clientEdrpou: '39201488',
-        itemsSummary: 'Устілки Comfort (280 пар), Бандажі Алком 2045 (120 шт)',
+        itemsSummary: 'Устілки Comfort (280 пар), Бандажі Ортолайн 2045 (120 шт)',
         items: [
           { name: 'Устілка ортопедична індивідуальна каркасна Comfort (р. 41-42)', unit: 'пар', qty: 280, price: 850, cost: 420 },
-          { name: 'Бандаж поперековий напівжорсткий Алком 2045 (р. M, беж)', unit: 'шт.', qty: 120, price: 1350, cost: 720 }
+          { name: 'Бандаж поперековий напівжорсткий Ортолайн 2045 (р. M, беж)', unit: 'шт.', qty: 120, price: 1350, cost: 720 }
         ],
         totalAmount: 400000,
         costAmount: 204000,
@@ -1498,12 +1498,12 @@
       }
     ];
 
-    // Alkom MES Production Lines
+    // Ortholine MES Production Lines
     state.mesLines = [
       {
         id: 'line-alk-1',
         name: 'Лінія САПР №1 • Автоматизований розкрійний комплекс Lectra / Gerber',
-        orderTitle: 'Наряд #MES-ALK01 • Лекала розмірних сіток S-XXL (Бандажі Алком 2045)',
+        orderTitle: 'Наряд #MES-ORT01 • Лекала розмірних сіток S-XXL (Бандажі Ортолайн 2045)',
         operator: 'Розкрійний майстер Коваль О. (Зміна А • QR #OP-03)',
         oee: 95.4,
         cycleSec: 28,
@@ -1516,7 +1516,7 @@
       {
         id: 'line-alk-2',
         name: 'Лінія №2 • Круглопанчішні автомати компресійного в\'язання Merz CC4-II',
-        orderTitle: 'Наряд #MES-ALK02 • В\'язання змінного градієнта (Панчохи 2 кл. 6052)',
+        orderTitle: 'Наряд #MES-ORT02 • В\'язання змінного градієнта (Панчохи 2 кл. 6052)',
         operator: 'Оператор в\'язального цеху Сидоренко Т. (Зміна А • QR #OP-11)',
         oee: 92.8,
         cycleSec: 140,
@@ -1529,7 +1529,7 @@
       {
         id: 'line-alk-3',
         name: 'Швейно-складальна дільниця №3 • Вшивання Velcro, ребер жорсткості та пелотів',
-        orderTitle: 'Наряд #MES-ALK03 • Складання поперекових корсетів (Партія для ORTOS)',
+        orderTitle: 'Наряд #MES-ORT03 • Складання поперекових корсетів (Партія для ORTHOSALON)',
         operator: 'Бригада швачок №1 (QR #OP-18)',
         oee: 89.6,
         cycleSec: 65,
@@ -1542,7 +1542,7 @@
       {
         id: 'line-alk-4',
         name: 'Стенд калібрування №4 • Вимірювальний стенд HOSY / MST контролю компресії',
-        orderTitle: 'Наряд #MES-ALK04 • Тест розподілу тиску 100%-70%-40% (Серія LOT-2026-TC112)',
+        orderTitle: 'Наряд #MES-ORT04 • Тест розподілу тиску 100%-70%-40% (Серія LOT-2026-TC112)',
         operator: 'Інженер-метролог Грищенко І. (QR #OP-05)',
         oee: 98.2,
         cycleSec: 45,
@@ -1555,7 +1555,7 @@
       {
         id: 'line-alk-5',
         name: 'Дільниця 100% ВТК №5 • Лазерне маркування серій (Batch/Lot) та термоупаковка',
-        orderTitle: 'Наряд #MES-ALK05 • Маркування QR партій та контроль швів (Аптечна мережа АНЦ)',
+        orderTitle: 'Наряд #MES-ORT05 • Маркування QR партій та контроль швів (Аптечна мережа МедАптека)',
         operator: 'Контролер ВТК Шевчук Н. (QR #OP-09)',
         oee: 96.1,
         cycleSec: 22,
@@ -1568,7 +1568,7 @@
       {
         id: 'line-alk-6',
         name: 'Дільниця R&D та Прототипування • Індивідуальні устілки та складне ортезування',
-        orderTitle: 'Наряд #MES-ALK06 • Індивідуальні каркасні устілки Comfort за 3D-сканами стоп',
+        orderTitle: 'Наряд #MES-ORT06 • Індивідуальні каркасні устілки Comfort за 3D-сканами стоп',
         operator: 'Ортопед-технік Марченко Д. (QR #OP-02)',
         oee: 91.4,
         cycleSec: 180,
@@ -1580,10 +1580,10 @@
       }
     ];
 
-    // Alkom BOMs
+    // Ortholine BOMs
     state.boms = [
       {
-        name: 'Бандаж поперековий жорсткий Алком 2045 (Партія 100 од. • САПР + Швейна збірка)',
+        name: 'Бандаж поперековий жорсткий Ортолайн 2045 (Партія 100 од. • САПР + Швейна збірка)',
         qty: 100,
         totalBatchCost: 72000,
         operations: [
@@ -1593,7 +1593,7 @@
         ]
       },
       {
-        name: 'Панчохи компресійні 2 клас Алком 6052 (Партія 250 пар • Merz автоматика)',
+        name: 'Панчохи компресійні 2 клас Ортолайн 6052 (Партія 250 пар • Merz автоматика)',
         qty: 250,
         totalBatchCost: 222500,
         operations: [
@@ -1604,41 +1604,41 @@
       }
     ];
 
-    // Alkom Primary Document
+    // Ortholine Primary Document
     state.activeOcrDoc = {
       id: 'DOC-ALK-104',
       docType: 'WAYBILL',
       typeBadge: 'Видаткова накладна (Медичні вироби з номерами серій Lot/Batch)',
       source: 'Сформовано автоматично з WMS сканування збірної палети',
       docNumber: 'ВН-2026/ALK104 від 16.11.2026',
-      counterparty: 'Аптечна мережа «АНЦ» (ТОВ "Аптека-Магнолія")',
+      counterparty: 'Аптечна мережа «МедАптека» (ТОВ "Аптека-Магнолія")',
       edrpou: '36453412',
       amount: 1434000,
       vatAmount: 100380,
-      itemsSummary: 'Панчохи компресійні 2 кл. Алком 6052 (500 пар, серія LOT-2026-TC112) + Бандажі 2045 (300 шт, серія LOT-2026-AK048) + Сертифікати відповідності Держлікслужби',
+      itemsSummary: 'Панчохи компресійні 2 кл. Ортолайн 6052 (500 пар, серія LOT-2026-TC112) + Бандажі 2045 (300 шт, серія LOT-2026-AK048) + Сертифікати відповідності Держлікслужби',
       ecosystemLink: 'Склад WMS (Рах. 26) -> Клімат-контроль -> Відвантаження B2B на палетах (Рах. 361)',
       aiRiskCheck: 'ОК: Сертифікати відповідності дійсні, градуйований тиск 23.8 мм рт.ст. підтверджено протоколом ВТК.',
       approvalRoute: 'Нач. ВТК (OK) -> Завскладом WMS (OK) -> Фіндиректор / Власник',
-      ledgerDt: '361 Розрахунки з покупцями (АНЦ)',
+      ledgerDt: '361 Розрахунки з покупцями (МедАптека)',
       ledgerDtCode: '361',
       ledgerKt: '701 Дохід від реалізації готової продукції',
       ledgerKtCode: '701'
     };
 
-    // Alkom Approval Stream Docs
+    // Ortholine Approval Stream Docs
     state.approvalDocs = [
       {
         id: 'DOC-ALK-104',
         docNumber: 'ВН-2026/ALK104 від 16.11.2026',
         source: 'WMS Склад (Збірна палета)',
         typeBadge: 'Видаткова накладна B2B (Медичні вироби)',
-        counterparty: 'Аптечна мережа «АНЦ» (ТОВ "Аптека-Магнолія")',
+        counterparty: 'Аптечна мережа «МедАптека» (ТОВ "Аптека-Магнолія")',
         edrpou: '36453412',
         ecosystemLink: 'Компресійні панчохи 2 кл. (500 пар) + Бандажі 2045 (300 шт) • Партії LOT-2026-TC112 / AK048',
         amount: 1434000,
         approvalRoute: 'Нач. ВТК (OK) -> Завскладом WMS (OK) -> Очікує Власника',
         status: 'PENDING',
-        ledgerDt: '361 Розрахунки з покупцями (АНЦ)',
+        ledgerDt: '361 Розрахунки з покупцями (МедАптека)',
         ledgerDtCode: '361',
         ledgerKt: '701 Дохід від реалізації готової продукції',
         ledgerKtCode: '701'
@@ -1648,7 +1648,7 @@
         docNumber: 'АКТ-ВТК-048 від 16.11.2026',
         source: 'Стенд HOSY / Метрологія',
         typeBadge: 'Протокол калібрування тиску',
-        counterparty: 'Цех компресійного трикотажу ТД Алком',
+        counterparty: 'Цех компресійного трикотажу ТД Ортолайн',
         edrpou: '32490244',
         ecosystemLink: 'Тест градієнта тиску 100% (23.8 мм рт.ст.) -> 70% -> 40% пройшов успішно. Відхилення 0.4%.',
         amount: 222500,
@@ -1677,15 +1677,15 @@
       }
     ];
 
-    // Alkom Cost Centers
+    // Ortholine Cost Centers
     state.costCenters = [
       { code: 'ЦФВ-01 • Виробничий комплекс ортопедії та компресії (MES)', head: 'Головний технолог Бондар В.М. • Рах. 231 / 91', limitUah: 18500000, spentUah: 14200000, remainingUah: 4300000, status: 'NORMAL' },
-      { code: 'ЦФВ-02 • Мережа роздрібних салонів ортопедії ORTOS', head: 'Керівник роздробу Ковальчук О.М. • Рах. 93', limitUah: 4200000, spentUah: 3450000, remainingUah: 750000, status: 'NORMAL' },
+      { code: 'ЦФВ-02 • Мережа роздрібних салонів ортопедії ORTHOSALON', head: 'Керівник роздробу Ковальчук О.М. • Рах. 93', limitUah: 4200000, spentUah: 3450000, remainingUah: 750000, status: 'NORMAL' },
       { code: 'ЦФВ-03 • Департамент B2B дистрибуції та роботи з аптеками', head: 'Директор з продажів Савченко Д.Р. • Рах. 93', limitUah: 3600000, spentUah: 2890000, remainingUah: 710000, status: 'NORMAL' },
-      { code: 'ЦФВ-04 • R&D, Клінічні дослідження та Академія Алком', head: 'Медичний директор д-р Грищенко І.В. • Рах. 94', limitUah: 1500000, spentUah: 1180000, remainingUah: 320000, status: 'NORMAL' }
+      { code: 'ЦФВ-04 • R&D, Клінічні дослідження та Академія Ортолайн', head: 'Медичний директор д-р Грищенко І.В. • Рах. 94', limitUah: 1500000, spentUah: 1180000, remainingUah: 320000, status: 'NORMAL' }
     ];
 
-    // Alkom Payables
+    // Ortholine Payables
     state.payables = [
       { id: 'AP-1', party: 'Wacker Chemie AG (Медичний силікон ISO 10993)', edrpou: 'DE12948102', doc: 'INV-DE-8812 (Силікон A+B, 480 кг)', docId: 'DOC-ALK-SILICONE', amount: 888000, overdueDays: 0, dueDate: '28.11.2026', status: 'OPEN' },
       { id: 'AP-2', party: 'Asahi Kasei / Roica Europe (Еластомерні нитки)', edrpou: 'DE81142099', doc: 'INV-AK-4410 (Бобіни Roica кл. 2)', docId: 'DOC-ALK-SILICONE', amount: 540000, overdueDays: 0, dueDate: '02.12.2026', status: 'OPEN' },
@@ -1693,15 +1693,15 @@
       { id: 'AP-4', party: 'АТ "Київобленерго" (Електроенергія виробництва)', edrpou: '22767506', doc: 'Рах. 11/2026 (Круглопанчішні автомати)', docId: 'DOC-ALK-104', amount: 94500, overdueDays: 0, dueDate: '20.11.2026', status: 'OPEN' }
     ];
 
-    // Alkom Ledger Entries
+    // Ortholine Ledger Entries
     state.ledgerEntries = [
       {
         id: 'JL-9428',
         time: '14:52:18.042',
         doc: 'ВН-2026/ALK104 / ПН ЄРПН',
-        desc: 'Реалізація партії компресійного трикотажу Алком 6052 та бандажів 2045 (Аптечна мережа АНЦ)',
-        entity: 'ТОВ "ТД Алком"',
-        dt: '361 Розрахунки з покупцями (АНЦ)',
+        desc: 'Реалізація партії компресійного трикотажу Ортолайн 6052 та бандажів 2045 (Аптечна мережа МедАптека)',
+        entity: 'ТОВ "ТД Ортолайн"',
+        dt: '361 Розрахунки з покупцями (МедАптека)',
         dtCode: '361',
         kt: '701 Дохід від реалізації ГП',
         ktCode: '701',
@@ -1711,8 +1711,8 @@
         id: 'JL-9427',
         time: '14:52:18.044',
         doc: 'ПН J1201016 (Ставка 7%)',
-        desc: 'Нараховано податкове зобов\'язання з ПДВ (7% на мед. вироби) при відвантаженні партії на АНЦ',
-        entity: 'ТОВ "ТД Алком"',
+        desc: 'Нараховано податкове зобов\'язання з ПДВ (7% на мед. вироби) при відвантаженні партії на МедАптека',
+        entity: 'ТОВ "ТД Ортолайн"',
         dt: '701 Дохід від реалізації ГП',
         dtCode: '701',
         kt: '6412 Розрахунки за ПДВ',
@@ -1724,7 +1724,7 @@
         time: '14:52:18.046',
         doc: 'FIFO-Списання партії LOT-2026-TC112',
         desc: 'Списано собівартість реалізованої партії компресійного трикотажу та ортезів за техкартами BOM',
-        entity: 'ТОВ "ТД Алком"',
+        entity: 'ТОВ "ТД Ортолайн"',
         dt: '901 Собівартість реалізованої ГП',
         dtCode: '901',
         kt: '26 Готова продукція (Склад WMS)',
@@ -1734,9 +1734,9 @@
       {
         id: 'JL-9425',
         time: '14:38:05.119',
-        doc: 'MES-ALK02 / Merz CC4',
+        doc: 'MES-ORT02 / Merz CC4',
         desc: 'Випуск готової продукції з цеху компресійного в\'язання після стенда HOSY (Партія 250 пар)',
-        entity: 'ТОВ "ТД Алком"',
+        entity: 'ТОВ "ТД Ортолайн"',
         dt: '26 Готова продукція',
         dtCode: '26',
         kt: '231 Основне виробництво (MES)',
@@ -1745,11 +1745,11 @@
       }
     ];
 
-    // Alkom Company Logs
+    // Ortholine Company Logs
     state.companyLogs = [
       { time: '11:15:22', role: 'STAFF (ВТК / Метролог)', module: 'Цех MES', sheet: 'Контроль_Градієнта_HOSY', action: 'Стенд HOSY підтвердив градієнт 100%-70%-40% на партії LOT-2026-TC112', amount: 222500 },
-      { time: '11:42:05', role: 'STAFF (Менеджер B2B)', module: 'CRM / Аптеки', sheet: 'CRM_Аптечні_Мережі', action: 'Сформовано накладну на 1 434 000 грн для Аптечної мережі «АНЦ» (Партії LOT-2026-TC112 та AK048)', amount: 1434000 },
-      { time: '14:52:18', role: 'CHIEF_ACCOUNTANT', module: 'Облік / ОСВ', sheet: 'Проводки_ОСВ_ДЗКЗ', action: 'Проводка JL-9428: Дт 361 Кт 701 (ТОВ "Аптека-Магнолія" / АНЦ) + ПДВ 7%', amount: 1434000 }
+      { time: '11:42:05', role: 'STAFF (Менеджер B2B)', module: 'CRM / Аптеки', sheet: 'CRM_Аптечні_Мережі', action: 'Сформовано накладну на 1 434 000 грн для Аптечної мережі «МедАптека» (Партії LOT-2026-TC112 та AK048)', amount: 1434000 },
+      { time: '14:52:18', role: 'CHIEF_ACCOUNTANT', module: 'Облік / ОСВ', sheet: 'Проводки_ОСВ_ДЗКЗ', action: 'Проводка JL-9428: Дт 361 Кт 701 (ТОВ "Аптека-Магнолія" / МедАптека) + ПДВ 7%', amount: 1434000 }
     ];
   }
 
@@ -2669,7 +2669,7 @@
       .join('');
   }
 
-  // ─── 1B. ДОКУМЕНТИ, AI-РОЗПІЗНАВАННЯ (OCR) ТА ПОГОДЖЕННЯ (ПК + ТЕЛЕФОН) ──
+  // ─── 1B. ДОКУМЕНТИ, РОЗПІЗНАВАННЯ (OCR) ТА ПОГОДЖЕННЯ (ПК + ТЕЛЕФОН) ──
 
   // ─── Mobile <-> Desktop Live Synchronization Engine ────────────────────────
   state.phoneActiveTab = 'DOCS';
@@ -2904,7 +2904,7 @@
         <div>
           <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
             <div>
-              <span class="badge badge-green">AI OCR РОЗПІЗНАНО ЗА 1.2 СЕК</span>
+              <span class="badge badge-green">OCR РОЗПІЗНАНО ЗА 1.2 СЕК</span>
               <span class="badge badge-blue" style="margin-left: 6px;">${escapeHtml(doc.source)}</span>
             </div>
             <span class="mono" style="font-size: 12px; color: var(--text-muted);">ID: ${escapeHtml(doc.id)}</span>
@@ -2946,7 +2946,7 @@
           </div>
 
           <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12.5px; color: #166534; margin-bottom: 14px;">
-            <strong>AI-Перевірка документа:</strong> ${escapeHtml(doc.aiRiskCheck)}
+            <strong>Перевірка документа:</strong> ${escapeHtml(doc.aiRiskCheck)}
           </div>
         </div>
 
@@ -3033,7 +3033,7 @@
     const docId = `DOC-${Math.floor(1000 + Math.random() * 8999)}`;
     const fileKb = Math.max(1, Math.round(file.size / 1024));
 
-    // Deterministic fallback values derived from actual file properties (never hardcoded "Епіцентр К")
+    // Deterministic fallback values derived from actual file properties (never hardcoded "Будмаркет Північ")
     const seedAmount = Math.max(18500, Math.min(4850000, Math.round(((file.size % 890000) + 124000) / 100) * 100));
     const seedEdrpou = String(31000000 + ((file.size * 7919) % 14000000)).slice(0, 8);
 
@@ -3048,11 +3048,11 @@
         id: docId,
         docType: isContract ? 'CONTRACT' : isInvoice ? 'INVOICE' : 'WAYBILL',
         typeBadge: isContract
-          ? 'Договір та Специфікація (AI OCR)'
+          ? 'Договір та Специфікація (OCR)'
           : isConstruction
-          ? 'Будівельна ТТН / Акт КБ-2в (AI OCR)'
+          ? 'Будівельна ТТН / Акт КБ-2в (OCR)'
           : isInvoice
-          ? 'Рахунок-фактура постачальника (AI OCR)'
+          ? 'Рахунок-фактура постачальника (OCR)'
           : 'Прибуткова накладна (Склад ↔ Цех)',
         source: `${sourceLabel}: ${file.name} (${fileKb} КБ)`,
         docNumber: docNum,
@@ -3064,7 +3064,7 @@
         ecosystemLink: isConstruction
           ? 'Контроль ліміту кошторису об\'єкта ЖК → Склад будмайданчика (Рах. 205) → Списання КБ-2в (Рах. 231)'
           : 'Склад WMS (Рах. 201) ↔ Виробничий Цех MES (Рах. 231) ↔ Головна Книга (Дт/Кт)',
-        aiRiskCheck: `Документ «${file.name}» проаналізовано AI OCR. Код ЄДРПОУ ${edrpou}, арифметику ПДВ 20% та ліміти цін звірено.`,
+        aiRiskCheck: `Документ «${file.name}» проаналізовано OCR. Код ЄДРПОУ ${edrpou}, арифметику ПДВ 20% та ліміти цін звірено.`,
         approvalRoute: 'Ініціатор → Нач. Цеху / ВТВ → CEO (Готово до проведення)',
         ledgerDt: isContract ? '361 Розрахунки з покупцями' : '201 Сировина й матеріали (Склад)',
         ledgerDtCode: isContract ? '361' : '201',
@@ -3085,7 +3085,7 @@
       }
 
       renderDocsSection();
-      showInlineStatus(`Файл «${file.name}» розпізнано AI OCR (${fmtUah(amount)}) та підготовлено до проведення!`);
+      showInlineStatus(`Файл «${file.name}» розпізнано OCR (${fmtUah(amount)}) та підготовлено до проведення!`);
     };
 
     if (file.type && file.type.startsWith('image/')) {
@@ -4498,7 +4498,7 @@
       id: 'btx-901',
       date: '2026-10-26',
       docNumber: 'БВ-8819',
-      counterpartyName: 'ТОВ "Метінвест-Промсервіс"',
+      counterpartyName: 'ТОВ "Металпром-Сервіс"',
       counterpartyEdrpou: '32490244',
       description: 'Оплата за промислові конвеєрні секції КС-1200 згідно контракту № B2B-104 у т.ч. ПДВ 20%',
       direction: 'IN',
@@ -4526,7 +4526,7 @@
       id: 'btx-903',
       date: '2026-10-26',
       docNumber: 'БВ-8821',
-      counterpartyName: 'ТОВ "Епіцентр К" (Департамент комплектації)',
+      counterpartyName: 'ТОВ "Будмаркет Північ" (Департамент комплектації)',
       counterpartyEdrpou: '32490244',
       description: 'Оплата за промислові енергомодулі ПЕМ-400 згідно рахунку INV-2026-104 у т.ч. ПДВ 20%',
       direction: 'IN',
@@ -4967,8 +4967,8 @@
     if (holdingSelect) {
       holdingSelect.addEventListener('change', () => {
         state.holdingEntity = holdingSelect.value || 'ALL';
-        if (state.holdingEntity === 'ALKOM_TD' || state.holdingEntity === 'ALKOM') {
-          applyAlkomProfile();
+        if (state.holdingEntity === 'ORTHOLINE_TD' || state.holdingEntity === 'ORTHOLINE') {
+          applyOrtholineProfile();
         }
         const ent = HOLDING_ENTITIES[state.holdingEntity] || HOLDING_ENTITIES.ALL;
         const sidebarName = document.getElementById('sidebar-niche-name');
@@ -5266,14 +5266,14 @@
         const formatted = formatUaKyivstarPhone(kyivstarSelect.value);
         crmCallPhoneInp.value = formatted;
         if (kyivstarValidBadge) {
-          kyivstarValidBadge.textContent = `✓ ${detectUaOperatorLabel(formatted)} OK`;
+          kyivstarValidBadge.textContent = `${detectUaOperatorLabel(formatted)} OK`;
         }
       });
       crmCallPhoneInp.addEventListener('blur', () => {
         const formatted = formatUaKyivstarPhone(crmCallPhoneInp.value || '+380678451900');
         crmCallPhoneInp.value = formatted;
         if (kyivstarValidBadge) {
-          kyivstarValidBadge.textContent = `✓ ${detectUaOperatorLabel(formatted)} OK`;
+          kyivstarValidBadge.textContent = `${detectUaOperatorLabel(formatted)} OK`;
         }
       });
     }
@@ -5665,7 +5665,7 @@
       });
     }
 
-    // AI Procurement Anti-Kickback Switch Supplier button
+    // Procurement Anti-Kickback Switch Supplier button
     const btnSwitchSupp = document.getElementById('btn-switch-supplier-1');
     if (btnSwitchSupp) {
       btnSwitchSupp.addEventListener('click', () => {
@@ -6409,7 +6409,7 @@
           typeBadge: 'Договір поставки + Специфікація',
           counterparty: 'ТОВ "АгроТех Комплект"',
           edrpou: '41092831',
-          ecosystemLink: 'Поставка конвеєрних секцій КС-1200 (4 од.) з Цеху MES • AI-перевірка договору: ОК',
+          ecosystemLink: 'Поставка конвеєрних секцій КС-1200 (4 од.) з Цеху MES • перевірка договору: ОК',
           amount: 512000,
           approvalRoute: 'Сейлз (Телефон) → Юрист → CEO ',
           status: 'PENDING',
@@ -6477,7 +6477,7 @@
             recEl.textContent = `${curNum + 1} док.`;
           }
           renderDocsSection();
-          showInlineStatus(`AI OCR розпізнав документ: ${preset.typeBadge} № ${preset.docNumber} (${preset.source})`);
+          showInlineStatus(`OCR розпізнав документ: ${preset.typeBadge} № ${preset.docNumber} (${preset.source})`);
         }
         return;
       }
@@ -6672,7 +6672,7 @@
               },
               {
                 doc: 'ВН-2026-850',
-                desc: 'Реалізація промислової партії ПЕМ-400 покупцю ТОВ "Епіцентр К"',
+                desc: 'Реалізація промислової партії ПЕМ-400 покупцю ТОВ "Будмаркет Північ"',
                 entity: 'ТОВ "ОпексМетрікс Індастріал"',
                 dt: '361 Розрахунки з покупцями',
                 dtCode: '361',
@@ -7179,7 +7179,7 @@
         return;
       }
 
-      // 9. Create order from AI call
+      // 9. Create order from voice call
       if (target.classList.contains('js-ai-create-order')) {
         const orderNumber = target.getAttribute('data-ord') || `INV-2026-${108 + state.orders.length}`;
         const totalAmount = Number(target.getAttribute('data-amt')) || 185000;
@@ -7192,9 +7192,9 @@
           date: new Date().toLocaleDateString('uk-UA'),
           clientName,
           clientEdrpou,
-          itemsSummary: 'Промислова партія згідно голосового замовлення (Whisper AI)',
+          itemsSummary: 'Промислова партія згідно голосового замовлення (розпізнавання мовлення)',
           items: [
-            { name: 'Промислова партія обладнання згідно специфікації AI Call-Center', unit: 'компл.', qty: 1, price: totalAmount, cost: Math.round(totalAmount * 0.68) }
+            { name: 'Промислова партія обладнання згідно специфікації колл-центру', unit: 'компл.', qty: 1, price: totalAmount, cost: Math.round(totalAmount * 0.68) }
           ],
           totalAmount,
           costAmount: Math.round(totalAmount * 0.68),
@@ -7227,7 +7227,7 @@
 
         postOnlineLedgerEntries([
           {
-            doc: `AI-VOICE-${orderNumber}`,
+            doc: `VOICE-${orderNumber}`,
             desc: `Автоматичне проведення контракту з голосового дзвінка (${clientName})`,
             entity: 'ТОВ "Торговий Дім Альфа-Груп"',
             dt: '361 Розрахунки з покупцями',
@@ -7417,7 +7417,7 @@
     `;
   }
 
-  // ─── AI Pre-Call Company Intelligence & Pitch Generator (Diana's Idea) ─────
+  // ─── Pre-call company dossier & pitch script ─────
   window.runAiPreCallLookup = function (presetQuery) {
     const inputEl = document.getElementById('ai-precall-query');
     if (presetQuery && inputEl) {
@@ -7428,12 +7428,12 @@
 
     let dossier = {
       clientName: rawQuery || 'ПрАТ "Поділля-Метал ЧПК"',
-      callSubject: 'Заміна 1С/Excel: зв’язка Цех (ЧПК) + Склад WMS + AI-накладні',
+      callSubject: 'Заміна 1С/Excel: зв’язка Цех (ЧПК) + Склад WMS + розпізнавання накладних',
       scale: 'Виробництво • ~75 осіб • Оборот ~₴9.2 млн/міс (ТОВ з ПДВ + 2 ФОП)',
-      infra: '✓ 2 Склади (сировина + ГП) • ✓ Цех ЧПК (14 верстатів) • ✓ Відділ B2B (5 сейлзів)',
+      infra: '2 Склади (сировина + ГП) • Цех ЧПК (14 верстатів) • Відділ B2B (5 сейлзів)',
       pain: '1С 8.3 УТП + Excel у цеху. Втрати на обрізках, ручних ТТН і знижках ~₴285,000/міс',
       tier: 'ENTERPRISE / INDUSTRIAL ($12,500 – $24,000)',
-      script: '«Доброго дня! Бачу, у вас власний парк верстатів ЧПК і два склади сировини та готової продукції. Ми зараз для таких виробництв ставимо пряму зв’язку Цех ↔ Склад + AI-розпізнавання накладних із телефону комірника без 1С-програмістів — прибирає пересортицю й обрізки за 14 днів. Давайте покажу на вашій техкарті за 10 хвилин?»'
+      script: '«Доброго дня! Бачу, у вас власний парк верстатів ЧПК і два склади сировини та готової продукції. Ми зараз для таких виробництв ставимо пряму зв’язку Цех ↔ Склад + розпізнавання накладних із телефону комірника без 1С-програмістів — прибирає пересортицю й обрізки за 14 днів. Давайте покажу на вашій техкарті за 10 хвилин?»'
     };
 
     if (q.includes('гео') || q.includes('кадастр') || q.includes('антонін') || q.includes('земл')) {
@@ -7441,7 +7441,7 @@
         clientName: rawQuery || 'ГеоКадастр Сервіс (Антоніна)',
         callSubject: 'Облік виїзних бригад, GPS-приладів (GNSS/тахеометри) та маржі по кадастрових справах',
         scale: 'Інженерно-геодезичний сервіс • ~18–25 інженерів • ~140 ділянок/міс (ТОВ + ФОП 3 гр.)',
-        infra: '✓ 6 виїзних геодезичних бригад • ✓ Парк GNSS-приймачів і тахеометрів • ✓ Архів XML обмінних файлів',
+        infra: '6 виїзних геодезичних бригад • Парк GNSS-приймачів і тахеометрів • Архів XML обмінних файлів',
         pain: 'Облік виїздів, пального, амортизації приладів та етапів погодження в Excel/Telegram. Не видно чистої маржі по кожній ділянці',
         tier: 'CORE / GROWTH ($3,500 – $7,500)',
         script: '«Доброго дня! Ми для геодезичних та землевпорядних компаній зробили готовий контур: трекінг статусу кожної кадастрової справи від виїзду бригади з GNSS-приймачем до видачі XML-файлу й підписання акту в Вчасно, плюс автоматичний розрахунок чистої маржі кожного виїзду за мінусом пального й геодезиста. Покажу за 7 хвилин на живому прикладі?»'
@@ -7459,22 +7459,22 @@
     ) {
       dossier = {
         clientName: rawQuery || 'KOVO-Tech Manufacturing s.r.o. (Košice, SK)',
-        callSubject: 'CEE Industrial MES + WMS + AI OCR Digital Twin Layer (EU VAT / Pohoda & Helios Bridge)',
+        callSubject: 'CEE Industrial MES + WMS + OCR Digital Twin Layer (EU VAT / Pohoda & Helios Bridge)',
         scale: 'CEE Industrial SME (Slovakia / Hungary) • ~60 працівників • Оборот ~€420,000/міс',
-        infra: '✓ Склад комплектуючих (WMS штрихкоди) • ✓ 11 ліній металообробки / збірки • ✓ Експорт в ЄС (EUR)',
+        infra: 'Склад комплектуючих (WMS штрихкоди) • 11 ліній металообробки / збірки • Експорт в ЄС (EUR)',
         pain: 'Локальна бухгалтерія в Pohoda / Money S3 / Kulcs-Soft відірвана від реального цеху (Excel). Втрати часу на ручне зведення партій та інвойсів ~€6,500/міс',
         tier: 'CEE INDUSTRIAL MES+WMS ($14,000 – $26,000 / €13k–€24k)',
-        script: '«Hi! I noticed your production facility in Slovakia operates both assembly lines and component warehouses. Most plants we talk to in Košice and Bratislava use Pohoda or Helios for tax reporting, while the actual shop floor and warehouse run on Excel. We deploy an AI-powered MES + WMS & Digital Twin layer in 14 days that tracks real-time batch margins and scans supplier invoices automatically without touching your tax software. Open to a 10-minute live demo this week?»'
+        script: '«Hi! I noticed your production facility in Slovakia operates both assembly lines and component warehouses. Most plants we talk to in Košice and Bratislava use Pohoda or Helios for tax reporting, while the actual shop floor and warehouse run on Excel. We deploy a MES + WMS & Digital Twin layer in 14 days that tracks real-time batch margins and scans supplier invoices automatically without touching your tax software. Open to a 10-minute live demo this week?»'
       };
     } else if (rawQuery) {
       dossier = {
         clientName: rawQuery,
         callSubject: `Автоматизація складу, цеху та фінансів для ${rawQuery} (без 1С/Excel)`,
         scale: `B2B Компанія («${rawQuery}») • ~45–90 працівників • Оборот ~₴6.5–12 млн/міс`,
-        infra: '✓ Складський контур WMS • ✓ Виробнича/операційна ділянка • ✓ B2B відділ продажів + ТТН',
+        infra: 'Складський контур WMS • Виробнича/операційна ділянка • B2B відділ продажів + ТТН',
         pain: 'Ручне перенесення первинних накладних у 1С/BAS + розрив між складом і фінансами (~25–40 год/тиждень втрат)',
         tier: 'GROWTH / ENTERPRISE ($7,500 – $18,000)',
-        script: `«Доброго дня! Перед дзвінком проаналізували профіль "${rawQuery}" — бачимо активну складську та B2B-логістику. Ми зараз допомагаємо таким компаніям за 14 днів прибрати ручне вбивання накладних через AI-сканер і зв'язати склад, виробництво та P&L власника в одному вікні замість 1С та Excel. Маєте 7 хвилин цього тижня глянути живий демо-стенд під вашу специфіку?»`
+        script: `«Доброго дня! Перед дзвінком проаналізували профіль "${rawQuery}" — бачимо активну складську та B2B-логістику. Ми зараз допомагаємо таким компаніям за 14 днів прибрати ручне вбивання накладних через сканер накладних і зв'язати склад, виробництво та P&L власника в одному вікні замість 1С та Excel. Маєте 7 хвилин цього тижня глянути живий демо-стенд під вашу специфіку?»`
       };
     }
 
@@ -7502,9 +7502,9 @@
       const params = new URLSearchParams(window.location.search);
       const qProfile = params.get('profile') || params.get('niche') || params.get('entity');
       const holdingSel = document.getElementById('holding-entity-select');
-      if ((qProfile && (qProfile.toLowerCase() === 'alkom' || qProfile.toUpperCase() === 'ALKOM_TD')) || (holdingSel && holdingSel.value === 'ALKOM_TD')) {
-        if (holdingSel) holdingSel.value = 'ALKOM_TD';
-        applyAlkomProfile();
+      if ((qProfile && (qProfile.toLowerCase() === 'ortholine' || qProfile.toUpperCase() === 'ORTHOLINE_TD')) || (holdingSel && holdingSel.value === 'ORTHOLINE_TD')) {
+        if (holdingSel) holdingSel.value = 'ORTHOLINE_TD';
+        applyOrtholineProfile();
       }
     } catch (_e) {}
     await loadAllData();

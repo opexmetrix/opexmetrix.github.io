@@ -54,7 +54,7 @@
       postingCt: '631'
     },
     tasks: [
-      { id: 'TSK-101', title: 'Акт звірки: Аптечна мережа АНЦ (Договір №402/26)', sender: 'Мельничук В. С. (Комерційний директор)', recipient: 'Кравченко О. М. (Головний бухгалтер)', priority: 'URGENT', date: '16.11.2026 11:45', view: 'sales-recon', rowId: 'REC-ANC', status: 'ACTIVE', comment: 'Перевірити зарахування оплати на 1 004 000 грн по накладній ВН-004182.' },
+      { id: 'TSK-101', title: 'Акт звірки: Аптечна мережа МедАптека (Договір №402/26)', sender: 'Мельничук В. С. (Комерційний директор)', recipient: 'Кравченко О. М. (Головний бухгалтер)', priority: 'URGENT', date: '16.11.2026 11:45', view: 'sales-recon', rowId: 'REC-ANC', status: 'ACTIVE', comment: 'Перевірити зарахування оплати на 1 004 000 грн по накладній ВН-004182.' },
       { id: 'TSK-102', title: 'Списання сировини М-29: Наряд WO-2026-4402', sender: 'Ткаченко Р. І. (Нач. швейного цеху)', recipient: 'Руденко А. О. (CEO)', priority: 'APPROVAL', date: '16.11.2026 10:15', view: 'mes-m29', rowId: 'M29-LYCRA', status: 'ACTIVE', comment: 'Перевитрата пряжі Lycra 70 DEN (+1.8 кг) через переналагодження Лінія збірки БпЛА.' },
       { id: 'TSK-103', title: 'Партія SN-TRD10-08401 (Панчохи КЛ-2)', sender: 'Лисенко М. В. (Нач. ВТК)', recipient: 'Сидоренко К. П. (Зав. складом)', priority: 'URGENT', date: '16.11.2026 09:30', view: 'wms-batch', rowId: 'SN-TRD10-08401', status: 'ACTIVE', comment: 'Контрольний тиск 26.4 мм рт. ст. підтверджено.' },
       { id: 'TSK-104', title: 'Замовлення ПД-8812 (ВЧ А4007 — 685 000 грн)', sender: 'Мельничук В. С. (Комерційний директор)', recipient: 'Руденко А. О. (CEO)', priority: 'APPROVAL', date: '15.11.2026 17:20', view: 'sales-orders', rowId: 'ORD-8812', status: 'ACTIVE', comment: 'Погодити відвантаження в межах кредитного ліміту.' }
@@ -768,7 +768,7 @@
         { key: 'bal', label: 'Сальдо', num: true, computed: true }
       ],
       rows: [
-        { id: 'CR-01', date: '02.11.2026', doc: 'ВН-004112', op: 'Відвантаження АНЦ: Трикотаж КЛ-2', corr: '361 / 701', dt: 1450000, ct: 0, bal: 7090000 },
+        { id: 'CR-01', date: '02.11.2026', doc: 'ВН-004112', op: 'Відвантаження МедАптека: Трикотаж КЛ-2', corr: '361 / 701', dt: 1450000, ct: 0, bal: 7090000 },
         { id: 'CR-02', date: '05.11.2026', doc: 'БВ-009241', op: 'Оплата від Держспецзв’язок (Армія Дронів)', corr: '311 / 361', dt: 0, ct: 1820000, bal: 5270000 },
         { id: 'CR-03', date: '09.11.2026', doc: 'ВН-004148', op: 'Відвантаження ВЧ А4007: Бандажі БП-4', corr: '361 / 701', dt: 920000, ct: 0, bal: 6190000 },
         { id: 'CR-04', date: '12.11.2026', doc: 'БВ-009310', op: 'Оплата від АОЗ (Агенція оборонних закупівель)', corr: '311 / 361', dt: 0, ct: 1004000, bal: 5186000 },
@@ -1019,7 +1019,7 @@
         { id: 'M19-1', wh: 'Склад Сировини №1', item: 'Пряжа Lycra 70 DEN (кг)', beg: 1840, inc: 1200, exp: 950, end: 2090, sum: 1881000 },
         { id: 'M19-2', wh: 'Склад Сировини №1', item: 'Нитка PA 6.6 (кг)', beg: 3200, inc: 2000, exp: 1850, end: 3350, sum: 1507500 },
         { id: 'M19-3', wh: 'Склад ГП №2', item: 'Панчохи КЛ-2 (пари)', beg: 8400, inc: 4200, exp: 5100, end: 7500, sum: 2025000 },
-        { id: 'M19-4', wh: 'Склад ГП №2', item: 'Бандажі АЛКОМ (шт)', beg: 5120, inc: 2800, exp: 3400, end: 4520, sum: 2124400 },
+        { id: 'M19-4', wh: 'Склад ГП №2', item: 'Бандажі ОРТОЛАЙН (шт)', beg: 5120, inc: 2800, exp: 3400, end: 4520, sum: 2124400 },
         { id: 'M19-5', wh: 'Склад ГП №2', item: 'Гольфи КЛ-1 (пари)', beg: 0, inc: 6500, exp: 0, end: 6500, sum: 1170000 }
       ],
       kpis: (rows) => {
@@ -1076,7 +1076,7 @@
       ],
       recalcRow: (r) => { r.free = Number(r.phys) - Number(r.res); },
       rows: [
-        { id: 'RES-1', sku: 'ALK-C2-M-BLK', name: 'Панчохи КЛ-2 (M)', phys: 7500, res: 3200, free: 4300, client: 'АНЦ (2000), Армія Дронів (1200)' },
+        { id: 'RES-1', sku: 'ALK-C2-M-BLK', name: 'Панчохи КЛ-2 (M)', phys: 7500, res: 3200, free: 4300, client: 'МедАптека (2000), Армія Дронів (1200)' },
         { id: 'RES-2', sku: 'ALK-BP4-L', name: 'Бандаж БП-4 (L)', phys: 4520, res: 1850, free: 2670, client: 'ВЧ А4007 (1200), Повернись живим (650)' },
         { id: 'RES-3', sku: 'ALK-GL1-L', name: 'Гольфи КЛ-1', phys: 6500, res: 4100, free: 2400, client: 'ВЧ А1920 (Сили БпС) (4100)' }
       ],
@@ -1228,7 +1228,7 @@
         { key: 'out', label: 'Видаток', num: true, editable: true }
       ],
       rows: [
-        { id: 'CSH-1', doc: 'ПКО-00112', date: '14.11.2026', person: 'Салон «Алком»', purpose: 'Здача виручки', inc: 48500, out: 0 },
+        { id: 'CSH-1', doc: 'ПКО-00112', date: '14.11.2026', person: 'Салон «Ортолайн»', purpose: 'Здача виручки', inc: 48500, out: 0 },
         { id: 'CSH-2', doc: 'ВКО-00084', date: '15.11.2026', person: 'ПриватБанк', purpose: 'Інкасація', inc: 0, out: 33500 }
       ],
       summary: () => `<div>Каса (301): <strong>${fmt(57500)} грн</strong></div><div class="summary-checksum"><span class="checksum-badge">Ліміт каси: OK</span></div>`
@@ -1286,7 +1286,7 @@
         { id: 'ONT-1', stage: '1. Сировина', entity: 'Пряжа Lycra 70 DEN', metric: 'Запас 11 дн. (Склад №1)', status: 'Увага' },
         { id: 'ONT-2', stage: '2. Виробництво', entity: 'Цех збірки БпЛА №1', metric: 'OEE 88.4%', status: 'Норма' },
         { id: 'ONT-3', stage: '3. Партія', entity: 'SN-TRD10-08401', metric: '4 172 пар (26.4 мм рт. ст.)', status: 'Сертифіковано' },
-        { id: 'ONT-4', stage: '4. Продажі / ЕДО', entity: 'ВН-004182 (АНЦ)', metric: '1 004 000 грн (ПДВ 7%)', status: 'Передано у ВЧ' },
+        { id: 'ONT-4', stage: '4. Продажі / ЕДО', entity: 'ВН-004182 (МедАптека)', metric: '1 004 000 грн (ПДВ 7%)', status: 'Передано у ВЧ' },
         { id: 'ONT-5', stage: '5. Казначейство', entity: 'Приват24 (311)', metric: '+1 004 000 грн до звірки', status: 'Очікує звірки' }
       ],
       kpis: () => [
@@ -1447,7 +1447,7 @@
         <line x1="28" y1="46" x2="512" y2="46" stroke="#CBD5E1" stroke-dasharray="4,4"/>
         <rect x="28" y="64" width="84" height="24" rx="4" fill="#2563EB"/>
         <text x="70" y="80" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle">OPEXMETRIX</text>
-        <text x="122" y="81" font-size="13" font-weight="800" fill="#0F172A">ТОВ «ТД «АЛКОМ» • ЄДРПОУ 44819204</text>
+        <text x="122" y="81" font-size="13" font-weight="800" fill="#0F172A">ТОВ «ТД «ОРТОЛАЙН» • ЄДРПОУ 44819204</text>
         <text x="270" y="130" font-size="15" font-weight="800" text-anchor="middle" fill="#0F172A">${String(docType).toUpperCase()}</text>
         <text x="270" y="152" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">№ ${docNum} від ${date}</text>
         <rect x="28" y="172" width="484" height="64" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
@@ -1461,7 +1461,7 @@
         <line x1="28" y1="324" x2="512" y2="324" stroke="#CBD5E1"/>
         <text x="498" y="352" font-size="14" font-weight="800" text-anchor="end" fill="#0F172A">РАЗОМ: ${Number(amount).toLocaleString('uk-UA')} грн</text>
         <circle cx="115" cy="480" r="42" fill="none" stroke="#2563EB" stroke-width="2" opacity="0.7" stroke-dasharray="6,2"/>
-        <text x="115" y="476" font-size="8" font-weight="800" fill="#2563EB" text-anchor="middle">ТОВ «ТД «АЛКОМ»</text>
+        <text x="115" y="476" font-size="8" font-weight="800" fill="#2563EB" text-anchor="middle">ТОВ «ТД «ОРТОЛАЙН»</text>
         <text x="115" y="490" font-size="7" font-weight="700" fill="#2563EB" text-anchor="middle">ПЕЧАТКА №1</text>
         <rect x="288" y="444" width="224" height="72" rx="6" fill="#EFF6FF" stroke="#3B82F6"/>
         <text x="300" y="464" font-size="10" font-weight="800" fill="#1D4ED8">КЕП ПІДПИСАНО</text>
@@ -1976,7 +1976,7 @@
     document.getElementById('ceo-predictions-list').innerHTML = `
       <div class="pred-card good" onclick="window.__switchToTable('an-sku')" style="cursor:pointer;"><div><div style="font-weight:700; font-size:12px;">Пріоритет Контракту АОЗ №114: Поставка 450 бортів «Трідент-10» до 25.11</div><div style="font-size:11px; color:#334155;">Графік полігонного обльоту: 38 бортів/день. Контроль РКМ рентабельності: 22.4% (ліміт 25%).</div></div><span class="status-badge status-ok">94.2%</span></div>
       <div class="pred-card warn" onclick="window.__switchToTable('an-prod')" style="cursor:pointer;"><div><div style="font-weight:700; font-size:12px;">Ризик дефіциту: Пряжа Lycra 70 DEN вистачить на 11 днів</div><div style="font-size:11px; color:#334155;">Критичний шлях: прискорити митне оформлення МД №402 (пільга МКУ п.9-24).</div></div><span class="status-badge status-warning">Критично</span></div>
-      <div class="pred-card" onclick="window.__switchToTable('an-chains')" style="cursor:pointer;"><div><div style="font-weight:700; font-size:12px;">Очікувані транші Держказначейства до 25.11: +14 200 000 грн</div><div style="font-size:11px; color:#334155;">АНЦ (1.95M), Армія Дронів (1.60M), ВЧ А4007 (0.85M), ВЧ А1920 (Сили БпС) (0.90M).</div></div><span class="status-badge status-info">Cash-In</span></div>
+      <div class="pred-card" onclick="window.__switchToTable('an-chains')" style="cursor:pointer;"><div><div style="font-weight:700; font-size:12px;">Очікувані транші Держказначейства до 25.11: +14 200 000 грн</div><div style="font-size:11px; color:#334155;">МедАптека (1.95M), Армія Дронів (1.60M), ВЧ А4007 (0.85M), ВЧ А1920 (Сили БпС) (0.90M).</div></div><span class="status-badge status-info">Cash-In</span></div>
     `;
 
     const pending = state.tasks.filter(t => t.status === 'ACTIVE');
@@ -2139,7 +2139,7 @@
               <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                 <span style="font-size:11px; color:#64748B; font-weight:600;">Швидкі зразки:</span>
                 <button class="btn-row-action" onclick="window.__loadSampleScan('INVOICE')">Фото накладної (201/631)</button>
-                <button class="btn-row-action" onclick="window.__loadSampleScan('TTN')">Скан ТТН АНЦ (361/701)</button>
+                <button class="btn-row-action" onclick="window.__loadSampleScan('TTN')">Скан ТТН МедАптека (361/701)</button>
               </div>
             </div>
 
@@ -2191,7 +2191,7 @@
             { step: '1. Сировина', name: 'Пряжа Lycra 70 DEN', sub: 'Запас 11 дн. • Склад №1', view: 'wms-m19', color: '#D97706' },
             { step: '2. Верстат', name: 'Цех збірки БпЛА №1', sub: 'OEE 88.4% • План 4 200', view: 'an-prod', color: '#2563EB' },
             { step: '3. Партія', name: 'SN-TRD10-08401', sub: '4 172 пар • 26.4 мм рт.ст.', view: 'wms-batch', color: '#2563EB' },
-            { step: '4. Накладна', name: 'ВН-004182 (АНЦ)', sub: 'Дт 361 Кт 701 • 1.004M', view: 'sales-orders', color: '#059669' },
+            { step: '4. Накладна', name: 'ВН-004182 (МедАптека)', sub: 'Дт 361 Кт 701 • 1.004M', view: 'sales-orders', color: '#059669' },
             { step: '5. ЄРПН / ПДВ', name: 'ПН-001842 (7%)', sub: 'ПЗ: 294 000 грн', view: 'vat-decl', color: '#7C3AED' },
             { step: '6. Банк / Cash', name: 'Приват24 (311)', sub: '+1 004 000 грн → Runway', view: 'bank-recon', color: '#059669' }
           ]
@@ -2228,7 +2228,7 @@
               <div style="font-size:12px; color:#64748B;">${esc(activeChain.title)} • Клікніть по будь-якому вузлу для переходу в живий реєстр</div>
             </div>
             <div class="chart-tabs">
-              <button class="chart-tab ${state.ontologyChain === 'ANC' ? 'active' : ''}" onclick="window.__setOntologyChain('ANC')">АНЦ (ВН-004182)</button>
+              <button class="chart-tab ${state.ontologyChain === 'ANC' ? 'active' : ''}" onclick="window.__setOntologyChain('ANC')">МедАптека (ВН-004182)</button>
               <button class="chart-tab ${state.ontologyChain === 'POD' ? 'active' : ''}" onclick="window.__setOntologyChain('POD')">Армія Дронів</button>
               <button class="chart-tab ${state.ontologyChain === 'ORT' ? 'active' : ''}" onclick="window.__setOntologyChain('ORT')">ВЧ А4007 (ORD-8812)</button>
             </div>
@@ -2319,7 +2319,7 @@
               </div>
               <div style="padding:12px; border-radius:8px; background:${isGap ? '#FEF2F2' : '#ECFDF5'}; border:1px solid ${isGap ? '#FECACA' : '#A7F3D0'}; color:${isGap ? '#991B1B' : '#065F46'}; font-size:12.5px; font-weight:600;">
                 ${isGap
-                  ? 'КРИТИЧНИЙ РИЗИК КАСОВОГО РОЗРИВУ: Затримка оплат та зростання сировини знижують ліквідність нижче безпечного порогу 2.0M грн. Рекомендовано факторинг АНЦ або передоплату 50%.'
+                  ? 'КРИТИЧНИЙ РИЗИК КАСОВОГО РОЗРИВУ: Затримка оплат та зростання сировини знижують ліквідність нижче безпечного порогу 2.0M грн. Рекомендовано факторинг МедАптека або передоплату 50%.'
                   : 'СЦЕНАРІЙ СТІЙКИЙ: Залишок грошових коштів покриває 100% операційних витрат, зарплату (ФОП + ЄСВ) та закупівлю комплектуючих (Шеньчжень/ЄС) без залучення овердрафту.'}
               </div>
             </div>
@@ -2569,7 +2569,7 @@
       </div>
       <div style="padding:12px; border-radius:8px; background:${isGap ? '#FEF2F2' : '#ECFDF5'}; border:1px solid ${isGap ? '#FECACA' : '#A7F3D0'}; color:${isGap ? '#991B1B' : '#065F46'}; font-size:12.5px; font-weight:600;">
         ${isGap
-          ? 'КРИТИЧНИЙ РИЗИК КАСОВОГО РОЗРИВУ: Затримка оплат та зростання сировини знижують ліквідність нижче безпечного порогу 2.0M грн. Рекомендовано факторинг АНЦ або передоплату 50%.'
+          ? 'КРИТИЧНИЙ РИЗИК КАСОВОГО РОЗРИВУ: Затримка оплат та зростання сировини знижують ліквідність нижче безпечного порогу 2.0M грн. Рекомендовано факторинг МедАптека або передоплату 50%.'
           : 'СЦЕНАРІЙ СТІЙКИЙ: Залишок грошових коштів покриває 100% операційних витрат, зарплату (ФОП + ЄСВ) та закупівлю комплектуючих (Шеньчжень/ЄС) без залучення овердрафту.'}
       </div>
     `;
@@ -2613,7 +2613,7 @@
       desc: `${r.partner}: ${r.purpose} (Рах. ${acc})`,
       source: 'Банк-Клієнт Split'
     });
-    if (r.partner.includes('АНЦ')) {
+    if (r.partner.includes('МедАптека')) {
       const ancTask = state.tasks.find(t => t.id === 'TSK-101' && t.status === 'ACTIVE');
       if (ancTask) { ancTask.status = 'DONE'; renderTasksDrawer(); }
     }
@@ -2730,7 +2730,7 @@
     state.scanDraft.previewUrl = null;
     if (mode === 'TTN') {
       state.scanDraft = {
-        fileName: 'Скан_ТТН_АНЦ_004195.pdf', previewUrl: null, sampleMode: 'TTN', docCategory: 'OUTGOING',
+        fileName: 'Скан_ТТН_МедАптека_004195.pdf', previewUrl: null, sampleMode: 'TTN', docCategory: 'OUTGOING',
         docType: 'Товарно-транспортна накладна (ТТН)', docNum: 'ТТН-004195', docDate: '16.11.2026',
         partner: 'АОЗ (Агенція оборонних закупівель) (ЄДРПОУ 38910421)',
         itemDesc: 'БпЛА «Трідент-10» FPV (Тепловіз.) (1 200 пар, Партія SN-TRD10-08401)',
@@ -2793,7 +2793,7 @@
       desc: `${r.partner}: ${r.purpose}`,
       source: 'Авто-звірка банку'
     });
-    if (r.partner.includes('АНЦ')) {
+    if (r.partner.includes('МедАптека')) {
       const anc = DATASETS['sales-recon'].rows.find(x => x.id === 'REC-ANC');
       if (anc) { anc.paid += Math.abs(r.amount); DATASETS['sales-recon'].recalcRow(anc); anc.status = 'Звірено автоматично (Банк OK)'; }
       const ancTask = state.tasks.find(t => t.id === 'TSK-101' && t.status === 'ACTIVE');
@@ -3168,7 +3168,7 @@
         const amt = Math.abs(parseFloat((parts[3] || '0').replace(/[^\d.-]/g, ''))) || 0;
         const pb = DATASETS['treasury-stmt'].rows[0];
         if (pb && amt > 0) { pb.inc += amt; DATASETS['treasury-stmt'].recalcRow(pb); }
-        if (partner.includes('АНЦ')) {
+        if (partner.includes('МедАптека')) {
           const anc = DATASETS['sales-recon'].rows.find(r => r.id === 'REC-ANC');
           if (anc) { anc.paid += amt; anc.status = 'Звірено автоматично (Банк OK)'; DATASETS['sales-recon'].recalcRow(anc); }
         }
@@ -3202,7 +3202,7 @@
   document.getElementById('btn-close-auto-footer')?.addEventListener('click', () => document.getElementById('modal-automation').classList.remove('open'));
 
   document.getElementById('btn-run-auto-bank')?.addEventListener('click', () => {
-    runAutomationSequence('Авто-звірка Банк ↔ 361...', ['Завантажено виписку ПриватБанк...', 'Оплату АНЦ 1 004 000 грн проведено (Дт 311 Кт 361).'], () => {
+    runAutomationSequence('Авто-звірка Банк ↔ 361...', ['Завантажено виписку ПриватБанк...', 'Оплату МедАптека 1 004 000 грн проведено (Дт 311 Кт 361).'], () => {
       const anc = DATASETS['sales-recon'].rows.find(r => r.id === 'REC-ANC');
       if (anc) anc.status = 'Звірено автоматично (Банк OK)';
       updateAuditRadar();
