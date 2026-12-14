@@ -1000,7 +1000,11 @@
   function showInlineStatus(message) {
     const el = document.getElementById('global-inline-status');
     if (!el) return;
-    el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+    const isWarn = /помилк|доступ staff|невірн|заборонен|недостатн|скасован/i.test(String(message));
+    const iconSvg = isWarn
+      ? `<svg class="toast-check-svg" viewBox="0 0 20 20" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><line x1="10" y1="6" x2="10" y2="10.5"/><circle cx="10" cy="14" r="0.8" fill="#F59E0B"/></svg>`
+      : `<svg class="toast-check-svg" viewBox="0 0 20 20" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8" stroke-opacity="0.35"/><path class="toast-check-path" d="M6.2 10.4L8.8 13L14 7.5"/></svg>`;
+    el.innerHTML = `${iconSvg}<span>${escapeHtml(message)}</span>`;
     el.classList.add('visible');
     if (feedbackTimer) clearTimeout(feedbackTimer);
     feedbackTimer = setTimeout(() => {
@@ -7520,4 +7524,50 @@
       if (qTab) switchTab(qTab);
     } catch (_e) {}
   });
+})();
+
+
+// === High-Craft Micro-Transitions (KPI pop-in + Decaying Error Shake) ===
+(function initHighCraftMicroTransitions() {
+  if (typeof document === 'undefined' || window.__opexCraftTransitionsInit) return;
+  window.__opexCraftTransitionsInit = true;
+
+  function triggerClass(el, cls, ms) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    setTimeout(() => el.classList.remove(cls), ms);
+  }
+
+  // 1. Decaying error shake on invalid form inputs
+  document.addEventListener('invalid', (e) => {
+    const target = e.target;
+    if (target && target.classList) {
+      triggerClass(target, 'field-error-shake', 420);
+    }
+  }, true);
+
+  // 2. Smooth number pop-in when KPI figures update
+  const bindKpiObservers = () => {
+    const kpiNodes = document.querySelectorAll('.kpi-value, .kpi-val, [id^="kpi-"]');
+    if (!kpiNodes.length || typeof MutationObserver === 'undefined') return;
+    const obs = new MutationObserver((mutations) => {
+      const seen = new Set();
+      for (const m of mutations) {
+        const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+        if (el && !seen.has(el)) {
+          seen.add(el);
+          triggerClass(el, 'kpi-pop', 240);
+        }
+      }
+    });
+    kpiNodes.forEach((node) => obs.observe(node, { childList: true, characterData: true, subtree: true }));
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindKpiObservers);
+  } else {
+    bindKpiObservers();
+  }
 })();
