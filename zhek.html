@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpexMetrix ERP — Приватний ЖЕК та Група Компаній</title>
+  <link rel="icon" type="image/png" href="./opex-logo.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --o-brand: #0F766E;
+      --o-brand-dark: #115E59;
+      --o-brand-soft: #F0FDFA;
+      --o-brand-border: #99F6E4;
+      --o-navbar: #18181B;
+      --o-navbar-hover: #27272A;
+      --o-bg: #F4F5F7;
+      --o-surface: #FFFFFF;
+      --o-border: #E2E8F0;
+      --o-border-strong: #CBD5E1;
+      --o-text: #0F172A;
+      --o-text-muted: #64748B;
+      --o-success: #15803D;
+      --o-success-bg: #DCFCE7;
+      --o-warning: #B45309;
+      --o-warning-bg: #FEF3C7;
+      --o-danger: #B91C1C;
+      --o-danger-bg: #FEE2E2;
+      --o-info: #1D4ED8;
+      --o-info-bg: #DBEAFE;
+      --o-purple: #6D28D9;
+      --o-purple-bg: #EDE9FE;
+      --radius: 6px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--o-bg);
+      color: var(--o-text);
+      font-size: 13.5px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    button { font-family: inherit; cursor: pointer; }
+    input, select, textarea { font-family: inherit; }
+
+    /* ===== LOGIN OVERLAY ===== */
+    #login-screen {
+      position: fixed; inset: 0; z-index: 2000;
+      background: linear-gradient(135deg, #09090B 0%, #18181B 55%, #0F2928 100%);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .login-card {
+      width: 100%; max-width: 440px; background: #FFFFFF;
+      border-radius: 12px; padding: 32px; box-shadow: var(--shadow-lg);
+    }
+    .login-brand {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    }
+    .login-brand img { width: 38px; height: 38px; border-radius: 8px; object-fit: contain; background: #09090B; padding: 4px; }
+    .login-brand h1 { font-size: 18px; font-weight: 700; color: var(--o-text); }
+    .login-brand span { display: block; font-size: 12px; color: var(--o-text-muted); font-weight: 500; }
+    .login-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--o-brand-soft); color: var(--o-brand-dark);
+      border: 1px solid var(--o-brand-border);
+      padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .role-btn {
+      text-align: left; padding: 12px; border: 1.5px solid var(--o-border);
+      border-radius: 8px; background: #FFF; transition: all 0.15s;
+    }
+    .role-btn:hover { border-color: var(--o-brand); background: var(--o-brand-soft); }
+    .role-btn.active { border-color: var(--o-brand); background: var(--o-brand-soft); box-shadow: 0 0 0 2px rgba(15,118,110,0.12); }
+    .role-btn strong { display: block; font-size: 13px; color: var(--o-text); margin-bottom: 2px; }
+    .role-btn small { font-size: 11.5px; color: var(--o-text-muted); }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--o-text-muted); margin-bottom: 5px; }
+    .form-control {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--o-border-strong);
+      border-radius: var(--radius); font-size: 13.5px; color: var(--o-text); background: #FFF;
+      outline: none; transition: border-color 0.15s;
+    }
+    .form-control:focus { border-color: var(--o-brand); box-shadow: 0 0 0 2px rgba(15,118,110,0.12); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--radius); font-size: 13px; font-weight: 600;
+      border: 1px solid transparent; transition: all 0.15s; white-space: nowrap;
+    }
+    .btn-primary { background: var(--o-brand); color: #FFF; }
+    .btn-primary:hover { background: var(--o-brand-dark); }
+    .btn-dark { background: var(--o-navbar); color: #FFF; }
+    .btn-dark:hover { background: #27272A; }
+    .btn-outline { background: #FFF; color: var(--o-text); border-color: var(--o-border-strong); }
+    .btn-outline:hover { background: #F8FAFC; border-color: #94A3B8; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-block { width: 100%; padding: 11px; font-size: 14px; }
+    .login-foot {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--o-border);
+      display: flex; justify-content: space-between; font-size: 11.5px; color: var(--o-text-muted);
+    }
+
+    /* ===== ODOO TOP NAVBAR ===== */
+    .o-navbar {
+      height: 48px; background: var(--o-navbar); color: #F8FAFC;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid #27272A;
+    }
+    .o-nav-left { display: flex; align-items: center; gap: 4px; overflow-x: auto; }
+    .o-apps-btn {
+      width: 34px; height: 34px; border-radius: 6px; border: none;
+      background: transparent; color: #E2E8F0; display: flex; align-items: center; justify-content: center;
+      font-size: 17px; margin-right: 4px; flex-shrink: 0;
+    }
+    .o-apps-btn:hover { background: var(--o-navbar-hover); color: #FFF; }
+    .o-brand-pill {
+      display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px;
+      border-radius: 6px; font-weight: 700; font-size: 13.5px; color: #FFF; margin-right: 8px;
+      flex-shrink: 0;
+    }
+    .o-brand-pill img { width: 24px; height: 24px; border-radius: 4px; object-fit: contain; }
+    .o-nav-item {
+      padding: 6px 11px; border-radius: 5px; border: none; background: transparent;
+      color: #CBD5E1; font-size: 13px; font-weight: 500; transition: all 0.12s; white-space: nowrap;
+    }
+    .o-nav-item:hover { background: var(--o-navbar-hover); color: #FFF; }
+    .o-nav-item.active { background: var(--o-brand); color: #FFF; font-weight: 600; }
+
+    .o-nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .company-select {
+      background: #27272A; color: #F8FAFC; border: 1px solid #3F3F46;
+      padding: 5px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 500;
+      outline: none; max-width: 240px; cursor: pointer;
+    }
+    .company-select:focus { border-color: var(--o-brand); }
+    .user-chip {
+      display: flex; align-items: center; gap: 7px; padding: 4px 9px;
+      background: #27272A; border-radius: 6px; font-size: 12px; color: #E2E8F0;
+    }
+    .user-avatar {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--o-brand);
+      color: #FFF; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ===== ODOO CONTROL PANEL ===== */
+    .o-control-panel {
+      background: var(--o-surface); border-bottom: 1px solid var(--o-border);
+      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .o-cp-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .o-breadcrumb { font-size: 15px; font-weight: 700; color: var(--o-text); display: flex; align-items: center; gap: 6px; }
+    .o-breadcrumb span { color: var(--o-text-muted); font-weight: 500; font-size: 13px; }
+    .o-cp-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .o-search {
+      width: 260px; padding: 6px 11px; border: 1px solid var(--o-border-strong);
+      border-radius: var(--radius); font-size: 13px; background: #F8FAFC;
+    }
+    .o-search:focus { outline: none; border-color: var(--o-brand); background: #FFF; }
+
+    /* ===== MAIN CONTENT ===== */
+    .o-main { padding: 16px 18px 40px; max-width: 1480px; margin: 0 auto; }
+
+    /* KPI GRID */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi-card {
+      background: var(--o-surface); border: 1px solid var(--o-border);
+      border-radius: 8px; padding: 14px 16px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 12px; color: var(--o-text-muted); font-weight: 500; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .kpi-val { font-size: 22px; font-weight: 700; color: var(--o-text); margin-bottom: 4px; }
+    .kpi-sub { font-size: 11.5px; color: var(--o-text-muted); }
+    .kpi-sub.up { color: var(--o-success); font-weight: 600; }
+    .kpi-sub.down { color: var(--o-danger); font-weight: 600; }
+
+    /* CARDS & PANELS */
+    .panel {
+      background: var(--o-surface); border: 1px solid var(--o-border);
+      border-radius: 8px; box-shadow: var(--shadow-sm); margin-bottom: 16px; overflow: hidden;
+    }
+    .panel-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--o-border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #FAFBFD;
+    }
+    .panel-title { font-size: 14px; font-weight: 700; color: var(--o-text); display: flex; align-items: center; gap: 8px; }
+    .panel-body { padding: 16px; }
+
+    /* ODOO JOURNAL CARDS (Kanban style) */
+    .journal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .journal-card {
+      background: var(--o-surface); border: 1px solid var(--o-border); border-left: 4px solid var(--o-brand);
+      border-radius: 8px; padding: 14px 16px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .journal-card.blue { border-left-color: #2563EB; }
+    .journal-card.amber { border-left-color: #D97706; }
+    .journal-card.purple { border-left-color: #7C3AED; }
+    .journal-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .journal-top h3 { font-size: 14px; font-weight: 700; }
+    .journal-top small { font-size: 11.5px; color: var(--o-text-muted); display: block; margin-top: 2px; }
+    .journal-metrics { display: flex; justify-content: space-between; align-items: flex-end; }
+    .journal-big { font-size: 18px; font-weight: 700; }
+
+    /* TABLES */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left; padding: 9px 12px; background: #F8FAFC;
+      border-bottom: 1px solid var(--o-border); color: var(--o-text-muted);
+      font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+    tbody tr { transition: background 0.1s; }
+    tbody tr:hover { background: #F8FAFC; }
+    tr.clickable { cursor: pointer; }
+    .num { text-align: right; font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tfoot td { background: #F8FAFC; font-weight: 700; border-top: 2px solid var(--o-border-strong); }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+    }
+    .b-green { background: var(--o-success-bg); color: var(--o-success); }
+    .b-amber { background: var(--o-warning-bg); color: var(--o-warning); }
+    .b-red { background: var(--o-danger-bg); color: var(--o-danger); }
+    .b-blue { background: var(--o-info-bg); color: var(--o-info); }
+    .b-purple { background: var(--o-purple-bg); color: var(--o-purple); }
+    .b-gray { background: #E2E8F0; color: #334155; }
+
+    /* CASHFLOW CHART */
+    .cf-chart {
+      display: flex; align-items: flex-end; gap: 6px; height: 150px;
+      padding: 12px 4px 0; border-bottom: 1px solid var(--o-border);
+    }
+    .cf-bar-col {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end;
+    }
+    .cf-bar {
+      width: 100%; border-radius: 4px 4px 0 0; min-height: 6px; transition: opacity 0.15s; position: relative;
+    }
+    .cf-bar:hover { opacity: 0.85; }
+    .cf-bar.pos { background: var(--o-brand); }
+    .cf-bar.warn { background: #F59E0B; }
+    .cf-bar.neg { background: #EF4444; }
+    .cf-lbl { font-size: 10.5px; color: var(--o-text-muted); }
+
+    /* ODOO APP SWITCHER OVERLAY */
+    #app-switcher {
+      position: fixed; inset: 0; top: 48px; z-index: 500;
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
+      display: none; align-items: flex-start; justify-content: center; padding: 48px 20px;
+    }
+    #app-switcher.open { display: flex; }
+    .apps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 680px; width: 100%;
+    }
+    .app-tile {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 20px; color: #FFF; text-align: center;
+      transition: all 0.15s;
+    }
+    .app-tile:hover { background: rgba(15,118,110,0.35); border-color: #2DD4BF; transform: translateY(-2px); }
+    .app-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+    .app-tile strong { display: block; font-size: 14px; margin-bottom: 3px; }
+    .app-tile small { font-size: 11.5px; color: #94A3B8; }
+
+    /* MODAL / DRAWER */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 1000; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #FFF; border-radius: 10px; width: 100%; max-width: 780px;
+      max-height: 90vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--o-border);
+      display: flex; align-items: center; justify-content: space-between; background: #FAFBFD;
+    }
+    .modal-head h3 { font-size: 15px; font-weight: 700; }
+    .modal-body { padding: 18px; overflow-y: auto; }
+    .modal-foot {
+      padding: 12px 18px; border-top: 1px solid var(--o-border);
+      display: flex; justify-content: flex-end; gap: 8px; background: #FAFBFD;
+    }
+
+    /* ODOO STATUSBAR */
+    .o-statusbar {
+      display: flex; align-items: center; gap: 4px; margin-bottom: 14px;
+      padding: 8px 12px; background: #F8FAFC; border: 1px solid var(--o-border); border-radius: 6px;
+      justify-content: space-between; flex-wrap: wrap;
+    }
+    .o-steps { display: flex; gap: 4px; }
+    .o-step {
+      padding: 4px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 600;
+      color: var(--o-text-muted); background: #E2E8F0;
+    }
+    .o-step.active { background: var(--o-brand); color: #FFF; }
+
+    /* CHATTER */
+    .chatter {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--o-border);
+    }
+    .chatter-item {
+      padding: 8px 10px; background: #F8FAFC; border-radius: 6px; margin-bottom: 6px; font-size: 12.5px;
+    }
+    .chatter-item small { color: var(--o-text-muted); font-size: 11px; display: block; margin-bottom: 2px; }
+
+    /* TIMESHEET */
+    .ts-cell {
+      width: 28px; height: 26px; border: 1px solid var(--o-border); border-radius: 4px;
+      font-size: 11px; font-weight: 600; text-align: center; background: #FFF;
+    }
+    .ts-cell.work { background: #F0FDFA; color: #0F766E; border-color: #99F6E4; }
+    .ts-cell.off { background: #F1F5F9; color: #94A3B8; }
+    .ts-cell.sick { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 3000;
+      background: #18181B; color: #FFF; padding: 11px 16px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; box-shadow: var(--shadow-lg);
+      display: none; align-items: center; gap: 8px; border-left: 4px solid #14B8A6;
+    }
+
+    /* SCANNER SAMPLES */
+    .sample-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .sample-card {
+      border: 1.5px solid var(--o-border); border-radius: 8px; padding: 10px;
+      text-align: left; background: #FFF; transition: all 0.15s;
+    }
+    .sample-card:hover, .sample-card.active { border-color: var(--o-brand); background: var(--o-brand-soft); }
+    .sample-card strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+    .sample-card small { font-size: 11px; color: var(--o-text-muted); }
+
+    .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .journal-grid, .two-col, .sample-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .apps-grid { grid-template-columns: repeat(2, 1fr); }
+      .o-search { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="./opex-logo.png?v=2" alt="OpexMetrix" onerror="this.style.display='none'" />
+      <div>
+        <h1>OpexMetrix ERP</h1>
+        <span>Конфігурація: Приватний ЖЕК &amp; Група компаній</span>
+      </div>
+    </div>
+    <div class="login-badge">🔒 On-Premise сервер • 0% хмари • Логіка 1С + Інтерфейс Odoo</div>
+
+    <div class="form-group">
+      <label>Оберіть роль для входу в демо-базу</label>
+      <div class="role-grid">
+        <button type="button" class="role-btn active" id="role-acc" onclick="selectRole('accountant')">
+          <strong>👩‍💼 Головний бухгалтер</strong>
+          <small>Наталія • ОСВ, ПДВ 1-ша подія, ЗП, XML/M.E.Doc</small>
+        </button>
+        <button type="button" class="role-btn" id="role-dir" onclick="selectRole('director')">
+          <strong>👔 Директор / Власник</strong>
+          <small>Касові розриви, P&amp;L по будинках, Форма 1/2</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Логін користувача</label>
+      <input id="login-user" class="form-control" value="natalia.buh@zhek-group.ua" />
+    </div>
+    <div class="form-group">
+      <label>Пароль (локальна база PostgreSQL)</label>
+      <input id="login-pass" type="password" class="form-control" value="••••••••••••" />
+    </div>
+
+    <button class="btn btn-primary btn-block" onclick="doLogin()">Увійти в робочий кабінет →</button>
+
+    <div class="login-foot">
+      <span>3 юрособи • 3 будинки ЖК</span>
+      <span>Звичний План рахунків (Дт/Кт)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP SHELL ===== -->
+<div id="app-shell" class="hidden">
+  <!-- TOP NAVBAR (Odoo-style) -->
+  <header class="o-navbar">
+    <div class="o-nav-left">
+      <button class="o-apps-btn" title="Усі модулі (App Switcher)" onclick="toggleApps()">⊞</button>
+      <div class="o-brand-pill">
+        <img src="./opex-logo.png?v=2" alt="OpexMetrix" onerror="this.style.display='none'" />
+        <span>OpexMetrix</span>
+      </div>
+      <button class="o-nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">Огляд</button>
+      <button class="o-nav-item" data-tab="docs" onclick="switchTab('docs')">Первинка &amp; ПДВ</button>
+      <button class="o-nav-item" data-tab="osv" onclick="switchTab('osv')">ОСВ (1С)</button>
+      <button class="o-nav-item" data-tab="interco" onclick="switchTab('interco')">Міжфірма &amp; Будинки</button>
+      <button class="o-nav-item" data-tab="payroll" onclick="switchTab('payroll')">Табель &amp; ЗП (Ф1/Ф2)</button>
+      <button class="o-nav-item" data-tab="reports" onclick="switchTab('reports')">ДПС / M.E.Doc XML</button>
+    </div>
+    <div class="o-nav-right">
+      <select id="company-filter" class="company-select" onchange="onCompanyChange()">
+        <option value="ALL">🏢 Всі компанії (Група — 3 юрособи)</option>
+        <option value="KOMFORT">ТОВ «Комфорт-ЖЕК Сервіс» (ПДВ 20%)</option>
+        <option value="ENERGO">ТОВ «ЕнергоДім Управління» (ПДВ 20%)</option>
+        <option value="FOP">ФОП Нельга (3 група, 5%)</option>
+      </select>
+      <div class="user-chip">
+        <div class="user-avatar" id="ui-avatar">Н</div>
+        <span id="ui-user-label">Наталія (Головбух)</span>
+      </div>
+      <button class="o-nav-item" onclick="doLogout()" title="Змінити роль / Вийти">Вихід</button>
+    </div>
+  </header>
+
+  <!-- ODOO APP SWITCHER OVERLAY -->
+  <div id="app-switcher" onclick="if(event.target===this) toggleApps()">
+    <div class="apps-grid">
+      <button class="app-tile" onclick="switchTab('dashboard'); toggleApps()">
+        <span class="app-icon">📊</span>
+        <strong>Огляд &amp; Каса</strong>
+        <small>Касові розриви, журнали, залишки</small>
+      </button>
+      <button class="app-tile" onclick="switchTab('docs'); toggleApps()">
+        <span class="app-icon">🧾</span>
+        <strong>Первинка &amp; AI-Сканер</strong>
+        <small>Накладні за 1.2с, 1-ша подія ПДВ</small>
+      </button>
+      <button class="app-tile" onclick="switchTab('osv'); toggleApps()">
+        <span class="app-icon">📒</span>
+        <strong>ОСВ &amp; План рахунків</strong>
+        <small>Класичні рахунки 311, 361, 631, 6412</small>
+      </button>
+      <button class="app-tile" onclick="switchTab('interco'); toggleApps()">
+        <span class="app-icon">🏢</span>
+        <strong>Міжфірма &amp; Будинки</strong>
+        <small>Переміщення між ТОВ/ФОП, P&amp;L ЖК</small>
+      </button>
+      <button class="app-tile" onclick="switchTab('payroll'); toggleApps()">
+        <span class="app-icon">👷</span>
+        <strong>Табель &amp; Зарплата</strong>
+        <small>Форма 1 (офіційна) + Форма 2</small>
+      </button>
+      <button class="app-tile" onclick="switchTab('reports'); toggleApps()">
+        <span class="app-icon">📤</span>
+        <strong>Звітність ДПС / XML</strong>
+        <small>Вигрузка в M.E.Doc та Статистику</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- ODOO CONTROL PANEL -->
+  <div class="o-control-panel">
+    <div class="o-cp-left">
+      <button class="btn btn-primary" onclick="openScannerModal()">⚡ AI-Сканер накладної</button>
+      <button class="btn btn-outline" onclick="openTransferModal()">⇄ Міжфірмове переміщення</button>
+      <div class="o-breadcrumb" id="cp-breadcrumb">Огляд <span>/ Бухгалтерський пульт</span></div>
+    </div>
+    <div class="o-cp-right">
+      <input id="global-search" class="o-search" placeholder="🔍 Пошук по контрагенту, номеру, рахунку..." oninput="renderActiveTab()" />
+      <button class="btn btn-dark btn-sm" onclick="exportMedocXML('J0200126')">⬇ XML для M.E.Doc</button>
+    </div>
+  </div>
+
+  <!-- DYNAMIC VIEWPORT -->
+  <main class="o-main" id="main-content"></main>
+</div>
+
+<!-- ===== MODAL: AI-SCANNER ===== -->
+<div class="modal-backdrop" id="modal-scanner" onclick="if(event.target===this) closeModal('modal-scanner')">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>⚡ OpexMetrix AI-Сканер первинної документації (1.2 сек)</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-scanner')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12.5px; color:var(--o-text-muted); margin-bottom:10px;">
+        Оберіть тестову накладну ЖЕКу або завантажте власне фото/PDF — система розпізнає реквізити, перевірить арифметику ПДВ (1-ша подія) та підготує проводки 1С:
+      </p>
+      <div class="sample-row">
+        <button class="sample-card active" id="smp-0" onclick="pickSample(0)">
+          <strong>💧 ТОВ «Київводоканал»</strong>
+          <small>Рахунок-акт №КВ-8841 • 48 600 грн (з ПДВ)</small>
+        </button>
+        <button class="sample-card" id="smp-1" onclick="pickSample(1)">
+          <strong>⚡ ТОВ «ДТЕК Енерго»</strong>
+          <small>Накладна №ДЕ-1092 • 114 000 грн (з ПДВ)</small>
+        </button>
+        <button class="sample-card" id="smp-2" onclick="pickSample(2)">
+          <strong>🛗 ТОВ «ЛіфтСервіс-Плюс»</strong>
+          <small>Акт ТО ліфтів №ЛС-319 • 32 400 грн (з ПДВ)</small>
+        </button>
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center; margin-bottom:14px;">
+        <input type="file" id="scan-file" class="form-control" accept=".pdf,.png,.jpg,.jpeg" onchange="runScanSimulation(true)" />
+        <button class="btn btn-primary" onclick="runScanSimulation(false)">🔍 Розпізнати</button>
+      </div>
+
+      <div id="scan-progress" class="hidden" style="padding:18px; text-align:center; background:#F8FAFC; border-radius:8px; border:1px dashed var(--o-brand);">
+        <div style="font-weight:700; color:var(--o-brand); margin-bottom:4px;">⏳ Сканування OCR + математична звірка ПДВ...</div>
+        <div style="font-size:12px; color:var(--o-text-muted);">Перевірка ЄДРПОУ, номенклатури, першої події та кореспонденції рахунків</div>
+      </div>
+
+      <div id="scan-result">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('modal-scanner')">Скасувати</button>
+      <button class="btn btn-primary" id="btn-post-scan" onclick="postScannedDoc()">✓ Провести документ у базу (Дт/Кт)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: INTERCOMPANY TRANSFER ===== -->
+<div class="modal-backdrop" id="modal-transfer" onclick="if(event.target===this) closeModal('modal-transfer')">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-head">
+      <h3>⇄ Нове міжфірмове переміщення (Група компаній)</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-transfer')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Компанія-відправник</label>
+        <select id="tr-from" class="form-control">
+          <option value="KOMFORT">ТОВ «Комфорт-ЖЕК Сервіс»</option>
+          <option value="ENERGO">ТОВ «ЕнергоДім Управління»</option>
+          <option value="FOP">ФОП Нельга</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Компанія-отримувач</label>
+        <select id="tr-to" class="form-control">
+          <option value="ENERGO">ТОВ «ЕнергоДім Управління»</option>
+          <option value="KOMFORT">ТОВ «Комфорт-ЖЕК Сервіс»</option>
+          <option value="FOP">ФОП Нельга</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Об'єкт (будинок) віднесення витрат</label>
+        <select id="tr-building" class="form-control">
+          <option value="ЖК «Парковий», буд. 1">ЖК «Парковий», буд. 1 (180 кв.)</option>
+          <option value="ЖК «Парковий», буд. 2">ЖК «Парковий», буд. 2 (210 кв.)</option>
+          <option value="ЖК «Сонячний», буд. 3">ЖК «Сонячний», буд. 3 (145 кв.)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Що переміщуємо (ТМЦ / Послуга / Поворотна фіндопомога)</label>
+        <input id="tr-item" class="form-control" value="Світильники LED + автоматика під'їзду (24 шт)" />
+      </div>
+      <div class="form-group">
+        <label>Сума, грн</label>
+        <input id="tr-amount" type="number" class="form-control mono" value="28500" />
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('modal-transfer')">Скасувати</button>
+      <button class="btn btn-primary" onclick="createIntercoTransfer()">✓ Провести парну операцію</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: DOCUMENT DETAIL (Odoo Form View + Chatter) ===== -->
+<div class="modal-backdrop" id="modal-doc" onclick="if(event.target===this) closeModal('modal-doc')">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="doc-modal-title">Документ</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-doc')">✕</button>
+    </div>
+    <div class="modal-body" id="doc-modal-body"></div>
+    <div class="modal-foot" id="doc-modal-foot"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  // ===== INITIAL REALISTIC DATA (PRIVATE ZHEK GROUP) =====
+  const COMPANIES = {
+    KOMFORT: { id: 'KOMFORT', name: 'ТОВ «Комфорт-ЖЕК Сервіс»', edrpou: '41289451', vat: true, taxLabel: 'ПДВ 20%' },
+    ENERGO:  { id: 'ENERGO',  name: 'ТОВ «ЕнергоДім Управління»', edrpou: '42871034', vat: true, taxLabel: 'ПДВ 20%' },
+    FOP:     { id: 'FOP',     name: 'ФОП Нельга', edrpou: '3198402156', vat: false, taxLabel: 'ЄП 5% (3 гр.)' }
+  };
+
+  let state = {
+    role: 'accountant',
+    activeTab: 'dashboard',
+    companyFilter: 'ALL',
+    showForm2: true,
+    selectedSample: 0,
+    docs: [
+      {
+        id: 'DOC-2026-1041', date: '2026-12-22', company: 'KOMFORT', type: 'Реалізація (Квартплата)',
+        partner: 'Мешканці ЖК «Парковий» буд. 1 (реєстр)', building: 'ЖК «Парковий», буд. 1',
+        amount: 342000, vat: 57000, firstEvent: 'Акт нарахування (22.12)', pnStatus: 'Зареєстрована в ЄРПН',
+        status: 'posted', dt: '361', kt: '703',
+        chatter: ['22.12 09:14 • Система: Автоматичне групове нарахування по 180 особових рахунках.']
+      },
+      {
+        id: 'DOC-2026-1042', date: '2026-12-21', company: 'KOMFORT', type: 'Надходження (Банк)',
+        partner: 'Приват24 / Оплати мешканців (зведена)', building: 'ЖК «Парковий», буд. 1',
+        amount: 298500, vat: 49750, firstEvent: 'Оплата (2-га подія)', pnStatus: 'Закрито по акту',
+        status: 'paid', dt: '311', kt: '361',
+        chatter: ['21.12 18:02 • Наталія: Імпортовано виписку Приват24, рознесено 162 платежі.']
+      },
+      {
+        id: 'DOC-2026-1043', date: '2026-12-20', company: 'ENERGO', type: 'Прибуткова накладна',
+        partner: 'ТОВ «ЕкоСервіс Вивіз ТПВ»', building: 'ЖК «Парковий», буд. 2',
+        amount: 64800, vat: 10800, firstEvent: 'Відвантаження / Акт (1-ша подія)', pnStatus: 'Вхідна ПН перевірена',
+        status: 'posted', dt: '23', kt: '631',
+        chatter: ['20.12 14:20 • AI-Сканер: Розпізнано за 1.1 сек, суми + ПДВ 20% звірено.']
+      },
+      {
+        id: 'DOC-2026-1044', date: '2026-12-19', company: 'ENERGO', type: 'Реалізація (Утримання)',
+        partner: 'Мешканці ЖК «Парковий» буд. 2 (реєстр)', building: 'ЖК «Парковий», буд. 2',
+        amount: 396000, vat: 66000, firstEvent: 'Акт нарахування (19.12)', pnStatus: 'Зареєстрована в ЄРПН',
+        status: 'paid', dt: '361', kt: '703',
+        chatter: ['19.12 10:05 • Наталія: Проведено нарахування за грудень 2026.']
+      },
+      {
+        id: 'DOC-2026-1045', date: '2026-12-18', company: 'FOP', type: 'Акт виконаних робіт',
+        partner: 'ОСББ / ЖК «Сонячний» буд. 3 (Аварійне ТО)', building: 'ЖК «Сонячний», буд. 3',
+        amount: 85000, vat: 0, firstEvent: 'Без ПДВ (ЄП 5%)', pnStatus: 'Не підлягає',
+        status: 'paid', dt: '311', kt: '703',
+        chatter: ['18.12 16:40 • Система: Оплата надійшла на р/р ФОП.']
+      },
+      {
+        id: 'DOC-2026-1046', date: '2026-12-17', company: 'KOMFORT', type: 'Аванс постачальнику',
+        partner: 'ТОВ «ТеплоМережа Монтаж»', building: 'ЖК «Парковий», буд. 1',
+        amount: 72000, vat: 12000, firstEvent: 'Аванс (Банк — 1-ша подія!)', pnStatus: 'Очікується ПН від постачальника',
+        status: 'draft', dt: '631', kt: '311',
+        chatter: ['17.12 11:30 • Наталія: Поставлено контроль отримання вхідної ПН до 31.12.']
+      }
+    ],
+    interco: [
+      { id: 'INT-014', date: '2026-12-21', from: 'KOMFORT', to: 'ENERGO', building: 'ЖК «Парковий», буд. 2', item: 'Сіль технічна для посипання (1.5 т)', amount: 18400, status: 'Проведено' },
+      { id: 'INT-013', date: '2026-12-18', from: 'FOP', to: 'KOMFORT', building: 'ЖК «Парковий», буд. 1', item: 'Аварійний ремонт насосної групи', amount: 34000, status: 'Проведено' },
+      { id: 'INT-012', date: '2026-12-15', from: 'ENERGO', to: 'KOMFORT', building: 'ЖК «Парковий», буд. 1', item: 'Поворотна фіндопомога (перекриття каси)', amount: 90000, status: 'Проведено' }
+    ],
+    buildings: [
+      { name: 'ЖК «Парковий», буд. 1', company: 'KOMFORT', flats: 180, revenue: 342000, expenses: 241500, debt: 43500 },
+      { name: 'ЖК «Парковий», буд. 2', company: 'ENERGO',  flats: 210, revenue: 396000, expenses: 289200, debt: 51200 },
+      { name: 'ЖК «Сонячний», буд. 3', company: 'FOP',     flats: 145, revenue: 215000, expenses: 148000, debt: 19800 }
+    ],
+    staff: [
+      { id: 1, name: 'Нельга Наталія', pos: 'Головний бухгалтер', company: 'KOMFORT', days: ['8','8','8','8','8','В','В','8','8','8'], officialGross: 32000, form2Bonus: 18000 },
+      { id: 2, name: 'Коваленко Сергій', pos: 'Головний інженер / Сантехнік', company: 'KOMFORT', days: ['8','8','8','8','8','В','В','8','8','8'], officialGross: 24000, form2Bonus: 11000 },
+      { id: 3, name: 'Мельник Олександр', pos: 'Електрик-допускник', company: 'ENERGO', days: ['8','8','Л','Л','8','В','В','8','8','8'], officialGross: 22000, form2Bonus: 9500 },
+      { id: 4, name: 'Бондар Ірина', pos: 'Диспетчер / Абонвідділ', company: 'ENERGO', days: ['8','8','8','8','8','В','В','8','8','8'], officialGross: 18000, form2Bonus: 6000 },
+      { id: 5, name: 'Ткаченко Василь', pos: 'Двірник-господарник', company: 'FOP', days: ['8','8','8','8','8','В','В','8','8','8'], officialGross: 14500, form2Bonus: 4500 }
+    ],
+    payrollPosted: false
+  };
+
+  const SCAN_SAMPLES = [
+    {
+      partner: 'ТОВ «Київводоканал»', edrpou: '03327664', docNo: 'КВ-8841', date: '2026-12-23',
+      company: 'KOMFORT', building: 'ЖК «Парковий», буд. 1',
+      item: 'Централізоване водопостачання та водовідведення (грудень)',
+      net: 40500, vat: 8100, total: 48600, dt: '23', kt: '631', firstEvent: 'Акт / Накладна (1-ша подія)'
+    },
+    {
+      partner: 'ТОВ «ДТЕК Енерго»', edrpou: '31443437', docNo: 'ДЕ-1092', date: '2026-12-23',
+      company: 'ENERGO', building: 'ЖК «Парковий», буд. 2',
+      item: 'Електроенергія місць загального користування (МЗК)',
+      net: 95000, vat: 19000, total: 114000, dt: '23', kt: '631', firstEvent: 'Накладна (1-ша подія)'
+    },
+    {
+      partner: 'ТОВ «ЛіфтСервіс-Плюс»', edrpou: '39812045', docNo: 'ЛС-319', date: '2026-12-23',
+      company: 'KOMFORT', building: 'ЖК «Парковий», буд. 1',
+      item: 'Планове ТО 6 пасажирських та вантажних ліфтів',
+      net: 27000, vat: 5400, total: 32400, dt: '92', kt: '631', firstEvent: 'Акт виконаних робіт (1-ша подія)'
+    }
+  ];
+
+  // ===== HELPERS =====
+  const fmt = n => Math.round(n).toLocaleString('uk-UA') + ' ₴';
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'flex';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3400);
+  }
+  function filterByCompany(arr, key = 'company') {
+    if (state.companyFilter === 'ALL') return arr;
+    return arr.filter(x => x[key] === state.companyFilter);
+  }
+  function filterBySearch(arr, fields) {
+    const q = (document.getElementById('global-search')?.value || '').trim().toLowerCase();
+    if (!q) return arr;
+    return arr.filter(item => fields.some(f => String(item[f] || '').toLowerCase().includes(q)));
+  }
+
+  // ===== AUTH =====
+  function selectRole(role) {
+    state.role = role;
+    document.getElementById('role-acc').classList.toggle('active', role === 'accountant');
+    document.getElementById('role-dir').classList.toggle('active', role === 'director');
+    document.getElementById('login-user').value = role === 'accountant' ? 'natalia.buh@zhek-group.ua' : 'director@zhek-group.ua';
+  }
+  function doLogin() {
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('app-shell').classList.remove('hidden');
+    document.getElementById('ui-avatar').textContent = state.role === 'accountant' ? 'Н' : 'Д';
+    document.getElementById('ui-user-label').textContent = state.role === 'accountant' ? 'Наталія (Головбух)' : 'Директор (Власник)';
+    renderActiveTab();
+    toast('✓ Вхід виконано. Активна локальна база ЖЕК (3 юрособи).');
+  }
+  function doLogout() {
+    document.getElementById('app-shell').classList.add('hidden');
+    document.getElementById('login-screen').classList.remove('hidden');
+  }
+
+  // ===== NAVIGATION =====
+  function toggleApps() {
+    document.getElementById('app-switcher').classList.toggle('open');
+  }
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll('.o-nav-item[data-tab]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    const labels = {
+      dashboard: 'Огляд <span>/ Бухгалтерський пульт та Касові розриви</span>',
+      docs: 'Первинка &amp; ПДВ <span>/ Журнал документів + 1-ша подія</span>',
+      osv: 'ОСВ (1С) <span>/ Оборотно-сальдова відомість за грудень 2026</span>',
+      interco: 'Міжфірма &amp; Будинки <span>/ Переміщення між юрособами та P&amp;L об\'єктів</span>',
+      payroll: 'Табель &amp; ЗП <span>/ Форма 1 (Офіційна) + Форма 2 (Управлінська)</span>',
+      reports: 'ДПС / M.E.Doc XML <span>/ Регламентована звітність та вигрузка</span>'
+    };
+    document.getElementById('cp-breadcrumb').innerHTML = labels[tab] || tab;
+    renderActiveTab();
+  }
+  function onCompanyChange() {
+    state.companyFilter = document.getElementById('company-filter').value;
+    renderActiveTab();
+    toast('Контекст змінено: ' + (state.companyFilter === 'ALL' ? 'Консолідація (3 компанії)' : COMPANIES[state.companyFilter].name));
+  }
+
+  // ===== RENDER ROUTER =====
+  function renderActiveTab() {
+    const el = document.getElementById('main-content');
+    if (state.activeTab === 'dashboard') el.innerHTML = renderDashboard();
+    else if (state.activeTab === 'docs') el.innerHTML = renderDocs();
+    else if (state.activeTab === 'osv') el.innerHTML = renderOSV();
+    else if (state.activeTab === 'interco') el.innerHTML = renderInterco();
+    else if (state.activeTab === 'payroll') el.innerHTML = renderPayroll();
+    else if (state.activeTab === 'reports') el.innerHTML = renderReports();
+  }
+
+  // ===== 1. DASHBOARD =====
+  function renderDashboard() {
+    const docs = filterByCompany(state.docs);
+    const rev = docs.filter(d => d.kt === '703').reduce((s, d) => s + d.amount, 0);
+    const exp = docs.filter(d => d.dt === '23' || d.dt === '92').reduce((s, d) => s + d.amount, 0);
+    const vatOut = docs.filter(d => d.kt === '703').reduce((s, d) => s + d.vat, 0);
+    const vatIn  = docs.filter(d => d.dt === '23' || d.dt === '92' || d.dt === '631').reduce((s, d) => s + d.vat, 0);
+    const vatPay = Math.max(0, vatOut - vatIn);
+    const bankBal = 486500 + docs.filter(d => d.dt === '311').reduce((s, d) => s + d.amount, 0) - exp;
+
+    const cfDays = [
+      { d: '23.12', v: 410, t: 'pos' }, { d: '25.12', v: 495, t: 'pos' },
+      { d: '27.12', v: 360, t: 'pos' }, { d: '29.12', v: 185, t: 'warn' },
+      { d: '30.12', v: -42, t: 'neg' }, { d: '02.01', v: 120, t: 'warn' },
+      { d: '05.01', v: 340, t: 'pos' }, { d: '08.01', v: 520, t: 'pos' },
+      { d: '12.01', v: 610, t: 'pos' }, { d: '15.01', v: 430, t: 'pos' }
+    ];
+    const maxV = 650;
+
+    return `
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Залишок на рахунках (311)</span><span>🏦</span></div>
+          <div class="kpi-val mono">${fmt(bankBal)}</div>
+          <div class="kpi-sub up">↑ Синхронізовано з Приват24</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>ПДВ до сплати (1-ша подія)</span><span>⚖️</span></div>
+          <div class="kpi-val mono">${fmt(vatPay)}</div>
+          <div class="kpi-sub">Зобов'язання ${fmt(vatOut)} − Кредит ${fmt(vatIn)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Нарахування ЖЕК (703)</span><span>🏢</span></div>
+          <div class="kpi-val mono">${fmt(rev)}</div>
+          <div class="kpi-sub up">535 особових рахунків у 3 будинках</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Ризик касового розриву</span><span>⚠️</span></div>
+          <div class="kpi-val mono" style="color:var(--o-danger);">30.12 (−42 000 ₴)</div>
+          <div class="kpi-sub down">Оплата ДТЕК + аванс ЗП • <a href="#" onclick="openTransferModal();return false;" style="color:var(--o-brand);font-weight:700;">Перекрити</a></div>
+        </div>
+      </div>
+
+      <div class="journal-grid">
+        <div class="journal-card">
+          <div class="journal-top">
+            <div><h3>🧾 Первинка &amp; AI-Сканер</h3><small>Прибуткові накладні, акти, ПН (1-ша подія)</small></div>
+            <span class="badge b-green">${docs.length} док.</span>
+          </div>
+          <div class="journal-metrics">
+            <div><small style="color:var(--o-text-muted);display:block;">Очікує перевірки</small><span class="journal-big mono">${docs.filter(d=>d.status==='draft').length} шт</span></div>
+            <button class="btn btn-primary btn-sm" onclick="openScannerModal()">⚡ Сканувати</button>
+          </div>
+        </div>
+        <div class="journal-card blue">
+          <div class="journal-top">
+            <div><h3>📒 Оборотно-сальдова (1С)</h3><small>Рахунки 311, 361, 631, 6412, 661, 703</small></div>
+            <span class="badge b-blue">Збалансовано</span>
+          </div>
+          <div class="journal-metrics">
+            <div><small style="color:var(--o-text-muted);display:block;">Останній перерахунок</small><span class="journal-big">Сьогодні</span></div>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('osv')">Відкрити ОСВ</button>
+          </div>
+        </div>
+        <div class="journal-card purple">
+          <div class="journal-top">
+            <div><h3>👷 Зарплата (Форма 1 + Форма 2)</h3><small>Табель 5 співробітників • ПДФО 18%, ВЗ 5%</small></div>
+            <span class="badge ${state.payrollPosted ? 'b-green' : 'b-amber'}">${state.payrollPosted ? 'Проведено' : 'Чернетка'}</span>
+          </div>
+          <div class="journal-metrics">
+            <div><small style="color:var(--o-text-muted);display:block;">ФОП + преміальний фонд</small><span class="journal-big mono">159 500 ₴</span></div>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('payroll')">До табеля</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">📈 Прогноз касових розривів на 30 днів (Платіжний календар)</div>
+          <button class="btn btn-outline btn-sm" onclick="openTransferModal()">⇄ Запланувати міжфірмове перекриття</button>
+        </div>
+        <div class="panel-body">
+          <div class="cf-chart">
+            ${cfDays.map(c => {
+              const h = Math.max(12, Math.round((Math.abs(c.v) / maxV) * 125));
+              return `
+                <div class="cf-bar-col" title="${c.d}: ${c.v} тис. грн">
+                  <div style="font-size:11px;font-weight:600;color:${c.v<0?'var(--o-danger)':'var(--o-text-muted)'};">${c.v>0?'+':''}${c.v}к</div>
+                  <div class="cf-bar ${c.t}" style="height:${h}px;"></div>
+                  <div class="cf-lbl">${c.d}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div style="margin-top:10px; font-size:12px; color:var(--o-text-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span>🔴 <strong>30.12</strong> прогнозується касовий розрив <strong>−42 000 ₴</strong> по ТОВ «Комфорт-ЖЕК» (виплата ЗП + рахунок ДТЕК). Рекомендація: поворотна фіндопомога з ТОВ «ЕнергоДім».</span>
+            <span>Оновлено автоматично з виписок і планових платежів</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ===== 2. PRIMARY DOCS & VAT FIRST EVENT =====
+  function renderDocs() {
+    let rows = filterByCompany(state.docs);
+    rows = filterBySearch(rows, ['id', 'partner', 'type', 'building', 'firstEvent', 'dt', 'kt']);
+
+    const statusBadge = s => {
+      if (s === 'paid') return '<span class="badge b-green">Оплачено</span>';
+      if (s === 'posted') return '<span class="badge b-blue">Проведено</span>';
+      return '<span class="badge b-amber">Чернетка / Контроль</span>';
+    };
+
+    return `
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">🧾 Журнал первинних документів та ПДВ (Правило першої події)</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary btn-sm" onclick="openScannerModal()">⚡ Додати через AI-Сканер</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Номер / Дата</th>
+                <th>Юрособа</th>
+                <th>Тип / Контрагент</th>
+                <th>Проводка (1С)</th>
+                <th>Перша подія (ПДВ)</th>
+                <th class="num">Сума з ПДВ</th>
+                <th class="num">ПДВ 20%</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(d => `
+                <tr class="clickable" onclick="openDocModal('${d.id}')">
+                  <td><strong>${d.id}</strong><br><small style="color:var(--o-text-muted);">${d.date}</small></td>
+                  <td><span class="badge b-gray">${COMPANIES[d.company].name.replace('ТОВ ','')}</span></td>
+                  <td><strong>${d.partner}</strong><br><small style="color:var(--o-text-muted);">${d.type} • ${d.building}</small></td>
+                  <td class="mono"><span class="badge b-purple">Дт ${d.dt} — Кт ${d.kt}</span></td>
+                  <td>${d.firstEvent}<br><small style="color:var(--o-text-muted);">${d.pnStatus}</small></td>
+                  <td class="num"><strong>${fmt(d.amount)}</strong></td>
+                  <td class="num">${d.vat ? fmt(d.vat) : '—'}</td>
+                  <td>${statusBadge(d.status)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // ===== 3. OSV (1C TRIAL BALANCE) =====
+  function renderOSV() {
+    const docs = filterByCompany(state.docs);
+    const accounts = [
+      { code: '311', name: 'Поточні рахунки в національній валюті (Банк)', openDt: 486500, openKt: 0 },
+      { code: '361', name: 'Розрахунки з вітчизняними покупцями (Мешканці)', openDt: 114500, openKt: 0 },
+      { code: '23',  name: 'Виробництво / Витрати на утримання будинків', openDt: 0, openKt: 0 },
+      { code: '92',  name: 'Адміністративні витрати ЖЕКу', openDt: 0, openKt: 0 },
+      { code: '631', name: 'Розрахунки з вітчизняними постачальниками', openDt: 0, openKt: 82000 },
+      { code: '6412',name: 'Розрахунки за податками (ПДВ)', openDt: 0, openKt: 44000 },
+      { code: '661', name: 'Розрахунки за заробітною платою', openDt: 0, openKt: 95000 },
+      { code: '703', name: 'Дохід від реалізації робіт і послуг (Квартплата)', openDt: 0, openKt: 0 },
+      { code: '441', name: 'Нерозподілений прибуток (балансуючий)', openDt: 0, openKt: 380000 }
+    ];
+
+    const map = {};
+    accounts.forEach(a => map[a.code] = { ...a, turnDt: 0, turnKt: 0 });
+
+    docs.forEach(d => {
+      if (d.status === 'draft') return;
+      const base = d.amount - d.vat;
+      if (d.dt === '361' && d.kt === '703') {
+        map['361'].turnDt += d.amount;
+        map['703'].turnKt += base;
+        map['6412'].turnKt += d.vat;
+      } else if (d.dt === '311' && d.kt === '361') {
+        map['311'].turnDt += d.amount;
+        map['361'].turnKt += d.amount;
+      } else if ((d.dt === '23' || d.dt === '92') && d.kt === '631') {
+        map[d.dt].turnDt += base;
+        map['6412'].turnDt += d.vat;
+        map['631'].turnKt += d.amount;
+      } else if (d.dt === '311' && d.kt === '703') {
+        map['311'].turnDt += d.amount;
+        map['703'].turnKt += d.amount;
+      }
+    });
+
+    if (state.payrollPosted) {
+      map['92'].turnDt += 110500;
+      map['661'].turnKt += 110500;
+    }
+
+    let tot = { oD:0, oK:0, tD:0, tK:0, cD:0, cK:0 };
+    const rowsHtml = Object.values(map).map(a => {
+      const net = (a.openDt - a.openKt) + (a.turnDt - a.turnKt);
+      const closeDt = net > 0 ? net : 0;
+      const closeKt = net < 0 ? -net : 0;
+      tot.oD += a.openDt; tot.oK += a.openKt;
+      tot.tD += a.turnDt; tot.tK += a.turnKt;
+      tot.cD += closeDt;  tot.cK += closeKt;
+      return `
+        <tr>
+          <td class="mono"><strong>${a.code}</strong></td>
+          <td>${a.name}</td>
+          <td class="num">${a.openDt ? fmt(a.openDt) : '—'}</td>
+          <td class="num">${a.openKt ? fmt(a.openKt) : '—'}</td>
+          <td class="num" style="color:var(--o-brand-dark);">${a.turnDt ? fmt(a.turnDt) : '—'}</td>
+          <td class="num" style="color:var(--o-purple);">${a.turnKt ? fmt(a.turnKt) : '—'}</td>
+          <td class="num"><strong>${closeDt ? fmt(closeDt) : '—'}</strong></td>
+          <td class="num"><strong>${closeKt ? fmt(closeKt) : '—'}</strong></td>
+        </tr>
+      `;
+    }).join('');
+
+    return `
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">📒 Оборотно-сальдова відомість (ОСВ) — План рахунків України (як в 1С)</div>
+          <span class="badge b-green">✓ Баланс зійшовся: Дт = Кт (${fmt(tot.cD)})</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th rowspan="2">Рахунок</th>
+                <th rowspan="2">Найменування рахунку</th>
+                <th class="num" colspan="2">Сальдо на початок</th>
+                <th class="num" colspan="2">Обороти за період</th>
+                <th class="num" colspan="2">Сальдо на кінець</th>
+              </tr>
+              <tr>
+                <th class="num">Дебет</th><th class="num">Кредит</th>
+                <th class="num">Дебет</th><th class="num">Кредит</th>
+                <th class="num">Дебет</th><th class="num">Кредит</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">РАЗОМ ПО ПІДПРИЄМСТВУ</td>
+                <td class="num">${fmt(tot.oD)}</td>
+                <td class="num">${fmt(tot.oK)}</td>
+                <td class="num">${fmt(tot.tD)}</td>
+                <td class="num">${fmt(tot.tK)}</td>
+                <td class="num">${fmt(tot.cD)}</td>
+                <td class="num">${fmt(tot.cK)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // ===== 4. INTERCOMPANY & BUILDINGS =====
+  function renderInterco() {
+    const blds = filterByCompany(state.buildings);
+    return `
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">🏢 Економіка по об'єктах (будинках ЖЕКу) — P&amp;L та дебіторка</div>
+          <span class="badge b-blue">Роздільний облік по будинках</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Об'єкт (Будинок)</th>
+                <th>Обслуговуюча юрособа</th>
+                <th class="num">Квартир</th>
+                <th class="num">Нараховано (Дохід)</th>
+                <th class="num">Витрати будинку</th>
+                <th class="num">Чистий результат</th>
+                <th class="num">Борг мешканців</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${blds.map(b => {
+                const profit = b.revenue - b.expenses;
+                const margin = Math.round((profit / b.revenue) * 100);
+                return `
+                  <tr>
+                    <td><strong>${b.name}</strong></td>
+                    <td><span class="badge b-gray">${COMPANIES[b.company].name}</span></td>
+                    <td class="num">${b.flats}</td>
+                    <td class="num">${fmt(b.revenue)}</td>
+                    <td class="num">${fmt(b.expenses)}</td>
+                    <td class="num" style="color:var(--o-success);"><strong>+${fmt(profit)} (${margin}%)</strong></td>
+                    <td class="num" style="color:var(--o-danger);">${fmt(b.debt)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">⇄ Міжфірмові переміщення (ТМЦ, послуги, фіндопомога всередині групи)</div>
+          <button class="btn btn-primary btn-sm" onclick="openTransferModal()">+ Нове переміщення</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID / Дата</th>
+                <th>Відправник</th>
+                <th>Отримувач</th>
+                <th>Об'єкт (Будинок)</th>
+                <th>Предмет переміщення</th>
+                <th class="num">Сума</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.interco.map(t => `
+                <tr>
+                  <td><strong>${t.id}</strong><br><small style="color:var(--o-text-muted);">${t.date}</small></td>
+                  <td>${COMPANIES[t.from].name}</td>
+                  <td>→ ${COMPANIES[t.to].name}</td>
+                  <td>${t.building}</td>
+                  <td>${t.item}</td>
+                  <td class="num"><strong>${fmt(t.amount)}</strong></td>
+                  <td><span class="badge b-green">${t.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // ===== 5. TIMESHEET & PAYROLL (FORM 1 / FORM 2) =====
+  function renderPayroll() {
+    const staff = filterByCompany(state.staff);
+    let totGross = 0, totNet1 = 0, totEsv = 0, totF2 = 0;
+
+    const rows = staff.map(s => {
+      const workDays = s.days.filter(d => d === '8').length;
+      const ratio = workDays / 8; // 8 workdays in 10-day preview window
+      const gross = Math.round(s.officialGross * Math.min(1, ratio));
+      const pdfo = Math.round(gross * 0.18);
+      const vz = Math.round(gross * 0.05);
+      const esv = Math.round(gross * 0.22);
+      const net1 = gross - pdfo - vz;
+      const f2 = s.form2Bonus;
+      totGross += gross; totNet1 += net1; totEsv += esv; totF2 += f2;
+
+      return `
+        <tr>
+          <td><strong>${s.name}</strong><br><small style="color:var(--o-text-muted);">${s.pos} • ${COMPANIES[s.company].name.replace('ТОВ ','')}</small></td>
+          <td>
+            <div style="display:flex; gap:3px;">
+              ${s.days.map((d, idx) => {
+                const cls = d === '8' ? 'work' : (d === 'Л' ? 'sick' : 'off');
+                return `<button class="ts-cell ${cls}" title="Клікніть, щоб змінити день" onclick="cycleDay(${s.id}, ${idx})">${d}</button>`;
+              }).join('')}
+            </div>
+          </td>
+          <td class="num">${fmt(gross)}</td>
+          <td class="num" style="color:var(--o-text-muted);">${fmt(pdfo + vz)}</td>
+          <td class="num" style="color:var(--o-brand-dark);"><strong>${fmt(net1)}</strong></td>
+          <td class="num" style="color:var(--o-text-muted);">${fmt(esv)}</td>
+          ${state.showForm2 ? `<td class="num" style="background:#FAF5FF; color:var(--o-purple);"><strong>${fmt(f2)}</strong></td>
+          <td class="num" style="background:#F0FDFA;"><strong>${fmt(net1 + f2)}</strong></td>` : ''}
+        </tr>
+      `;
+    }).join('');
+
+    return `
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">👷 Табель обліку робочого часу та Зарплата (Форма 1 + Форма 2)</div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <label style="font-size:12.5px; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" ${state.showForm2 ? 'checked' : ''} onchange="state.showForm2=this.checked; renderActiveTab();" />
+              Показати Форму 2 (Управлінська)
+            </label>
+            <button class="btn btn-primary btn-sm" onclick="postPayroll()">
+              ${state.payrollPosted ? '✓ Нараховано в ОСВ' : '✓ Нарахувати ЗП в ОСВ (Дт 92 — Кт 661)'}
+            </button>
+          </div>
+        </div>
+        <div class="panel-body" style="padding:10px 16px; background:#F8FAFC; border-bottom:1px solid var(--o-border); font-size:12px; color:var(--o-text-muted);">
+          💡 Клікайте по клітинках табеля (<span style="color:#0F766E;font-weight:700;">8</span> = роб. день, <span style="color:#B45309;font-weight:700;">Л</span> = лікарняний, <strong>В</strong> = вихідний) — податки (ПДФО 18%, ВЗ 5%, ЄСВ 22%) перераховуються миттєво.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Співробітник / Посада</th>
+                <th>Табель (10 днів декади — клікабельний)</th>
+                <th class="num">Оклад (Ф1)</th>
+                <th class="num">ПДФО+ВЗ (23%)</th>
+                <th class="num">До видачі (Ф1)</th>
+                <th class="num">ЄСВ 22%</th>
+                ${state.showForm2 ? '<th class="num" style="background:#FAF5FF;">Форма 2 (Премія)</th><th class="num" style="background:#F0FDFA;">Разом на руки</th>' : ''}
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">РАЗОМ ПО ВІДОМОСТІ</td>
+                <td class="num">${fmt(totGross)}</td>
+                <td class="num">${fmt(Math.round(totGross*0.23))}</td>
+                <td class="num">${fmt(totNet1)}</td>
+                <td class="num">${fmt(totEsv)}</td>
+                ${state.showForm2 ? `<td class="num">${fmt(totF2)}</td><td class="num">${fmt(totNet1 + totF2)}</td>` : ''}
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function cycleDay(empId, idx) {
+    const emp = state.staff.find(s => s.id === empId);
+    const seq = ['8', 'Л', 'В'];
+    emp.days[idx] = seq[(seq.indexOf(emp.days[idx]) + 1) % seq.length];
+    renderActiveTab();
+  }
+  function postPayroll() {
+    state.payrollPosted = true;
+    renderActiveTab();
+    toast('✓ Відомість ЗП проведено! Проводка Дт 92 — Кт 661 відображена в ОСВ.');
+  }
+
+  // ===== 6. REPORTS (DPS / STATISTICS / M.E.DOC XML) =====
+  function renderReports() {
+    const reports = [
+      { code: 'J0200126', name: 'Податкова декларація з ПДВ (з Додатком 1)', org: 'ДПС України', period: 'Грудень 2026', status: 'Готово до вигрузки' },
+      { code: 'J0500109', name: 'Об\'єднана звітність з ПДФО, ВЗ та ЄСВ', org: 'ДПС України', period: 'IV квартал 2026', status: 'Готово до вигрузки' },
+      { code: 'S0110014', name: 'Фінансова звітність малого підприємства (Баланс 1-м, 2-м)', org: 'Держстат (Статистика)', period: 'Рік 2026', status: 'Сформовано з ОСВ' },
+      { code: 'J1201016', name: 'Пакет Податкових накладних (по першій події)', org: 'ЄРПН / M.E.Doc', period: 'Грудень 2026', status: '3 накладні' }
+    ];
+    return `
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">📤 Регламентована звітність ДПС та Статистики (Експорт XML у M.E.Doc)</div>
+          <span class="badge b-green">Формат ДПС XML v.2026</span>
+        </div>
+        <div class="panel-body" style="background:#F0FDFA; border-bottom:1px solid var(--o-brand-border); font-size:12.5px; color:var(--o-brand-dark);">
+          ℹ️ Система формує готові XML-файли за стандартом ДПС/Держстату з ваших проведених документів та ОСВ. Ви завантажуєте XML у <strong>M.E.Doc</strong> або <strong>Електронний кабінет платника</strong> та підписуєте своїм КЕП.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Код форми</th>
+                <th>Назва звіту</th>
+                <th>Орган</th>
+                <th>Період</th>
+                <th>Статус</th>
+                <th class="num">Дія</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${reports.map(r => `
+                <tr>
+                  <td class="mono"><strong>${r.code}</strong></td>
+                  <td><strong>${r.name}</strong></td>
+                  <td>${r.org}</td>
+                  <td>${r.period}</td>
+                  <td><span class="badge b-green">${r.status}</span></td>
+                  <td class="num">
+                    <button class="btn btn-primary btn-sm" onclick="exportMedocXML('${r.code}')">⬇ Вигрузити XML</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function exportMedocXML(code) {
+    const comp = state.companyFilter === 'ALL' ? COMPANIES.KOMFORT : COMPANIES[state.companyFilter];
+    const xml = `<?xml version="1.0" encoding="windows-1251"?>
+<DECLAR xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <DECLARHEAD>
+    <TIN>${comp.edrpou}</TIN>
+    <C_DOC>${code.slice(0,3)}</C_DOC>
+    <C_DOC_SUB>${code.slice(3,6)}</C_DOC_SUB>
+    <C_DOC_VER>${code.slice(6)}</C_DOC_VER>
+    <PERIOD_MONTH>12</PERIOD_MONTH>
+    <PERIOD_YEAR>2026</PERIOD_YEAR>
+    <SOFTWARE>OpexMetrix ERP On-Premise</SOFTWARE>
+  </DECLARHEAD>
+  <DECLARBODY>
+    <HNAME>${comp.name}</HNAME>
+    <R010G3>738000.00</R010G3>
+    <R010G4>123000.00</R010G4>
+    <R017G4>100200.00</R017G4>
+  </DECLARBODY>
+</DECLAR>`;
+    const blob = new Blob([xml], { type: 'application/xml' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${comp.edrpou}_${code}_122026.xml`;
+    a.click();
+    toast(`✓ Файл ${comp.edrpou}_${code}_122026.xml вигружено для імпорту в M.E.Doc`);
+  }
+
+  // ===== MODALS: AI-SCANNER =====
+  function openScannerModal() {
+    document.getElementById('modal-scanner').classList.add('open');
+    pickSample(state.selectedSample);
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+  function pickSample(idx) {
+    state.selectedSample = idx;
+    [0,1,2].forEach(i => document.getElementById('smp-' + i).classList.toggle('active', i === idx));
+    renderScanPreview(SCAN_SAMPLES[idx]);
+  }
+  function runScanSimulation(fromFile) {
+    document.getElementById('scan-result').classList.add('hidden');
+    document.getElementById('scan-progress').classList.remove('hidden');
+    setTimeout(() => {
+      document.getElementById('scan-progress').classList.add('hidden');
+      document.getElementById('scan-result').classList.remove('hidden');
+      const smp = SCAN_SAMPLES[state.selectedSample];
+      renderScanPreview(smp, fromFile ? document.getElementById('scan-file').files[0]?.name : null);
+      toast('⚡ Розпізнано за 1.2 сек! Математика ПДВ зійшлася.');
+    }, 900);
+  }
+  function renderScanPreview(s, fileName) {
+    document.getElementById('scan-result').innerHTML = `
+      <div style="border:1px solid var(--o-brand-border); background:var(--o-brand-soft); border-radius:8px; padding:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+          <strong>${fileName ? '📄 ' + fileName + ' → ' : ''}${s.partner} (ЄДРПОУ ${s.edrpou})</strong>
+          <span class="badge b-green">✓ Арифметика ПДВ 20% OK (${fmt(s.net)} + ${fmt(s.vat)} = ${fmt(s.total)})</span>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; font-size:12.5px; margin-bottom:10px;">
+          <div><small style="color:var(--o-text-muted);display:block;">Номер / Дата</small><strong>№${s.docNo} від ${s.date}</strong></div>
+          <div><small style="color:var(--o-text-muted);display:block;">Юрособа / Об'єкт</small><strong>${COMPANIES[s.company].name.replace('ТОВ ','')}</strong><br><small>${s.building}</small></div>
+          <div><small style="color:var(--o-text-muted);display:block;">Авто-проводка (1С)</small><span class="badge b-purple mono">Дт ${s.dt} / 6412 — Кт ${s.kt}</span></div>
+        </div>
+        <div style="background:#FFF; padding:8px 10px; border-radius:6px; border:1px solid var(--o-border); font-size:12.5px;">
+          <strong>Номенклатура:</strong> ${s.item} • <strong>Перша подія:</strong> ${s.firstEvent}
+        </div>
+      </div>
+    `;
+  }
+  function postScannedDoc() {
+    const s = SCAN_SAMPLES[state.selectedSample];
+    const newId = 'DOC-2026-' + (1047 + state.docs.length);
+    state.docs.unshift({
+      id: newId, date: s.date, company: s.company, type: 'Прибуткова (AI-Сканер)',
+      partner: s.partner, building: s.building,
+      amount: s.total, vat: s.vat, firstEvent: s.firstEvent, pnStatus: 'Вхідна ПН перевірена',
+      status: 'posted', dt: s.dt, kt: s.kt,
+      chatter: [`${s.date} • AI-Сканер: Автоматично розпізнано та проведено за 1.2 сек. Проводка Дт ${s.dt}/6412 — Кт ${s.kt}.`]
+    });
+    closeModal('modal-scanner');
+    switchTab('docs');
+    toast(`✓ Документ ${newId} проведено! ОСВ та ПДВ оновлено автоматично.`);
+  }
+
+  // ===== MODAL: INTERCO TRANSFER =====
+  function openTransferModal() {
+    document.getElementById('modal-transfer').classList.add('open');
+  }
+  function createIntercoTransfer() {
+    const from = document.getElementById('tr-from').value;
+    const to = document.getElementById('tr-to').value;
+    if (from === to) { toast('⚠️ Оберіть різні юрособи для переміщення.'); return; }
+    const building = document.getElementById('tr-building').value;
+    const item = document.getElementById('tr-item').value.trim() || 'ТМЦ / Переміщення';
+    const amount = Number(document.getElementById('tr-amount').value) || 0;
+    const id = 'INT-0' + (15 + state.interco.length);
+    state.interco.unshift({ id, date: '2026-12-23', from, to, building, item, amount, status: 'Проведено' });
+    closeModal('modal-transfer');
+    switchTab('interco');
+    toast(`✓ Міжфірмове переміщення ${id} на ${fmt(amount)} проведено між компаніями!`);
+  }
+
+  // ===== MODAL: DOC FORM VIEW (Odoo style + Chatter) =====
+  function openDocModal(id) {
+    const d = state.docs.find(x => x.id === id);
+    if (!d) return;
+    document.getElementById('doc-modal-title').textContent = `${d.id} — ${d.type}`;
+    document.getElementById('doc-modal-body').innerHTML = `
+      <div class="o-statusbar">
+        <div style="display:flex; gap:6px;">
+          ${d.status === 'draft' ? `<button class="btn btn-primary btn-sm" onclick="setDocStatus('${d.id}','posted')">✓ Провести</button>` : ''}
+          ${d.status !== 'paid' ? `<button class="btn btn-dark btn-sm" onclick="setDocStatus('${d.id}','paid')">₴ Позначити оплаченим</button>` : ''}
+        </div>
+        <div class="o-steps">
+          <span class="o-step ${d.status==='draft'?'active':''}">Чернетка</span>
+          <span class="o-step ${d.status==='posted'?'active':''}">Проведено</span>
+          <span class="o-step ${d.status==='paid'?'active':''}">Оплачено</span>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-bottom:14px;">
+        <div>
+          <div style="margin-bottom:8px;"><small style="color:var(--o-text-muted);display:block;">Юрособа</small><strong>${COMPANIES[d.company].name}</strong></div>
+          <div style="margin-bottom:8px;"><small style="color:var(--o-text-muted);display:block;">Контрагент</small><strong>${d.partner}</strong></div>
+          <div><small style="color:var(--o-text-muted);display:block;">Об'єкт (Будинок)</small><strong>${d.building}</strong></div>
+        </div>
+        <div>
+          <div style="margin-bottom:8px;"><small style="color:var(--o-text-muted);display:block;">Сума з ПДВ / ПДВ 20%</small><strong class="mono">${fmt(d.amount)}</strong> (ПДВ: ${fmt(d.vat)})</div>
+          <div style="margin-bottom:8px;"><small style="color:var(--o-text-muted);display:block;">Перша подія (ПДВ)</small><strong>${d.firstEvent}</strong> • ${d.pnStatus}</div>
+          <div><small style="color:var(--o-text-muted);display:block;">Кореспонденція (1С)</small><span class="badge b-purple mono">Дт ${d.dt} — Кт ${d.kt}</span></div>
+        </div>
+      </div>
+
+      <div class="chatter">
+        <strong style="font-size:12.5px; display:block; margin-bottom:8px;">💬 Історія документа (Chatter / Аудит)</strong>
+        ${d.chatter.map(c => `<div class="chatter-item">${c}</div>`).join('')}
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <input id="chatter-input" class="form-control" placeholder="Додати коментар для колег / директора..." />
+          <button class="btn btn-outline btn-sm" onclick="addChatter('${d.id}')">Надіслати</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('doc-modal-foot').innerHTML = `
+      <button class="btn btn-outline" onclick="closeModal('modal-doc')">Закрити</button>
+    `;
+    document.getElementById('modal-doc').classList.add('open');
+  }
+
+  function setDocStatus(id, st) {
+    const d = state.docs.find(x => x.id === id);
+    if (!d) return;
+    d.status = st;
+    d.chatter.unshift(`23.12 • ${state.role === 'accountant' ? 'Наталія' : 'Директор'}: Статус змінено на «${st === 'paid' ? 'Оплачено' : 'Проведено'}».`);
+    openDocModal(id);
+    renderActiveTab();
+    toast(`✓ Статус ${id} оновлено. ОСВ перераховано.`);
+  }
+  function addChatter(id) {
+    const inp = document.getElementById('chatter-input');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    const d = state.docs.find(x => x.id === id);
+    d.chatter.unshift(`23.12 • ${state.role === 'accountant' ? 'Наталія' : 'Директор'}: ${txt}`);
+    openDocModal(id);
+  }
+</script>
+</body>
+</html>
